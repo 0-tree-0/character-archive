@@ -158,7 +158,7 @@ let currentTrack = 0;
 function loadTrack(index) {
   currentTrack = (index + tracks.length) % tracks.length;
 
-  bgm.src = "./audio/" +
+  bgm.src ="./audio/audio/" +
     encodeURIComponent(tracks[currentTrack]) + ".mp3";
 
   title.textContent = tracks[currentTrack];

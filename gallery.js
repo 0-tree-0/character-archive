@@ -12,8 +12,9 @@ window.CHARACTERS = [
     name: "캐릭터 이름",
     note: "CHARACTER 01",
     images: [
-      { src: "./images/example-01.jpg", alt: "캐릭터 대표 이미지" },
-      { src: "./images/example-02.jpg", alt: "캐릭터 추가 이미지" }
+      { src: "./images/qeen.png", alt: "qeen"},
+{ src: "./images/elf.png", alt: "elf"},
+{ src: "./images/empress-test.png", alt: "여제 테스트"}
     ]
   }
 

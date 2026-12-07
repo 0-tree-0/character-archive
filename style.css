@@ -100,13 +100,18 @@ body::before {
 }
 .world-map {
   width: 100%;
+  max-width: none;
   margin: 24px auto 0;
+  display: flex;
+  justify-content: center;
 }
 
 .world-map img {
   display: block;
   width: 100%;
+  max-width: none;
   height: auto;
+  object-fit: contain;
 }
 .world-copy h1 {
   margin: 0 0 10px;

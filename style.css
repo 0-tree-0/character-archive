@@ -100,7 +100,6 @@ body::before {
 }
 .world-map {
   width: 100%;
-  max-width: 680px;
   margin: 24px auto 0;
 }
 

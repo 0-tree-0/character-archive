@@ -117,13 +117,43 @@ loadTrack(0);
   <div class="ambient ambient-one"></div>
   <div class="ambient ambient-two"></div>
 
-  <header class="site-header">
-    <a class="wordmark" href="#top">WHITE <span>NOËL</span></a>
-    <nav aria-label="주요 메뉴">
-      <a href="#world">WORLD</a>
-      <a href="#characters">CHARACTERS</a>
-    </nav>
-  </header>
+ <header class="site-header">
+  <a class="wordmark" href="#top">WHITE <span>NOËL</span></a>
+
+  <!-- BGM PLAYER -->
+  <div class="bgm-player">
+    <div class="bgm-info">
+      <span class="bgm-label">WHITE NOËL</span>
+      <span id="bgm-title">1 - Snowlight</span>
+    </div>
+
+    <div class="bgm-controls">
+      <button id="bgm-prev" aria-label="이전 곡">|◀</button>
+      <button id="bgm-toggle" aria-label="재생">▶</button>
+      <button id="bgm-next" aria-label="다음 곡">▶|</button>
+    </div>
+
+    <div class="bgm-volume">
+      <span>VOL</span>
+      <input
+        id="bgm-volume"
+        type="range"
+        min="0"
+        max="1"
+        step="0.01"
+        value="0.4"
+        aria-label="음량 조절"
+      >
+    </div>
+
+    <audio id="bgm"></audio>
+  </div>
+
+  <nav aria-label="주요 메뉴">
+    <a href="#world">WORLD</a>
+    <a href="#characters">CHARACTERS</a>
+  </nav>
+</header>
 
   <main id="top">
     <section class="hero" aria-label="WHITE NOËL 메인">

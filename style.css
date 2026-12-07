@@ -195,15 +195,16 @@ body::before {
 /* WHITE NOËL MUSIC PLAYER */
 
 .bgm-player {
-  width: min(90%, 520px);
+  width: min(95%, 1000px);
   margin: 36px auto;
-  padding: 18px 22px;
+  padding: 14px 24px;
   box-sizing: border-box;
 
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   align-items: center;
-  gap: 16px;
+  justify-content: space-between;
+  gap: 20px;
 
   background: rgba(10, 20, 38, 0.88);
   border: 1px solid rgba(180, 215, 240, 0.3);

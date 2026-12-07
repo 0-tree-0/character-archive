@@ -131,7 +131,10 @@ body::before {
   border: 1px solid rgba(194, 215, 237, .15);
   background: linear-gradient(135deg, rgba(204,224,245,.07), rgba(12,26,42,.22));
 }
-.character-card:nth-child(even) .character-visual { order: 2; }
+/* 두 번째 카드도 첫 번째 카드와 동일한 배치 */
+.character-card:nth-child(even) .character-visual {
+  order: 0;
+}
 .character-visual { overflow: hidden; background: #111e2d; }
 .character-visual img { display: block; width: 100%; height: auto; }
 .character-details {

@@ -318,7 +318,7 @@ body::before {
 }
 
 /* 좁은 화면에서 헤더 재배치 */
-@media (max-width: 900px) {
+@media (max-width: 1200px) {
   .site-header {
     grid-template-columns: 1fr auto;
     grid-template-areas:

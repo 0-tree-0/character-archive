@@ -1,47 +1,25 @@
-# CHARACTER ARCHIVE
+# WHITE NOËL — Character Archive
 
-스마트폰 화면에 맞춘 화이트 미니멀 이미지 아카이브 템플릿입니다.
-캐릭터별로 이미지를 세로로 연속 배치하며, 원본 비율을 유지합니다.
+모바일 화면을 우선으로 구성한 정적 웹사이트입니다.
 
-## 폴더 구성
+## 파일 구성
+- `index.html` — 메인 화면과 페이지 구조
+- `style.css` — 색상, 배치, 반응형 디자인
+- `gallery.js` — SNOW / BLUE 이름, 이미지 경로, 소개 문구
+- `images/white-noel-main.png` — 메인 이미지
+- `images/snow.png` — SNOW 이미지
+- `images/blue.png` — BLUE 이미지
 
-- `index.html` : 사이트 화면과 디자인
-- `gallery.js` : 캐릭터 이름 및 이미지 목록
-- `images/` : 업로드할 이미지 파일
+## GitHub 저장소에 올리는 방법
+1. 압축을 풀고 `white-noel-site` 폴더 안의 항목을 확인합니다.
+2. 기존 GitHub 저장소의 최상위(root)에 `index.html`, `style.css`, `gallery.js`와 `images` 폴더를 업로드합니다.
+3. 기존 파일을 교체할 때는 같은 이름의 파일을 덮어씁니다.
+4. GitHub Pages가 `main` 브랜치의 `/ (root)`를 배포하도록 설정되어 있는지 확인합니다.
+5. 커밋 후 잠시 기다렸다가 기존 GitHub Pages 주소를 새로고침합니다.
 
-## 이미지 추가
+## 캐릭터 소개 수정
+`gallery.js`를 열어 각 캐릭터의 `description` 문구를 수정하면 됩니다.
+이미지 파일명을 바꾸는 경우 `image` 경로도 함께 바꿔야 합니다.
 
-1. 이미지 파일을 `images` 폴더에 넣습니다.
-2. `gallery.js`를 열고 `window.CHARACTERS` 배열을 수정합니다.
-3. 각 이미지 경로를 `./images/파일명.jpg` 형식으로 적습니다.
-4. GitHub에 저장하고 Vercel에 재배포하면 반영됩니다.
-
-예시:
-
-```js
-window.CHARACTERS = [
-  {
-    name: "아델 웨더비",
-    note: "CHARACTER 01",
-    images: [
-      { src: "./images/adel-01.jpg", alt: "아델 대표 이미지" },
-      { src: "./images/adel-02.jpg", alt: "아델 추가 이미지" }
-    ]
-  }
-];
-```
-
-## Vercel 배포
-
-1. GitHub에 새 저장소(repository)를 만듭니다.
-2. 이 폴더 안의 파일을 저장소 최상위에 업로드합니다.
-3. Vercel에서 GitHub 계정으로 로그인합니다.
-4. `Add New` → `Project`에서 저장소를 가져옵니다.
-5. Framework Preset은 `Other`, Build Command는 비워두고 배포합니다.
-
-이 템플릿은 정적 웹사이트입니다. 이미지와 `gallery.js`를 저장소에 추가하면 Vercel이 새 버전을 배포합니다.
-
-## 공개 범위 주의
-
-Vercel의 공개 URL로 배포하면 이미지도 링크를 아는 사람이 볼 수 있는 공개 콘텐츠가 됩니다.
-비공개 보관이 목적이라면 배포 전에 접근 제한을 별도로 설정해야 합니다.
+## 참고
+이 사이트는 HTML/CSS/JavaScript만 사용하는 정적 페이지입니다. ChatGPT 앱 연결이나 별도 서버 연결은 필요하지 않습니다.

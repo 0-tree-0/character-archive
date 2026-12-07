@@ -3,121 +3,93 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="Personal character image archive">
-  <title>CHARACTER ARCHIVE</title>
+  <meta name="theme-color" content="#091321">
+  <meta name="description" content="WHITE NOËL — Character Archive">
+  <title>WHITE NOËL | Character Archive</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
-  <style>
-    :root { color-scheme: light; --ink:#222; --muted:#888; --line:#e9e9e9; --page:#fff; }
-    * { box-sizing:border-box; }
-    html { scroll-behavior:smooth; }
-    body {
-      margin:0; background:var(--page); color:var(--ink);
-      font-family:"DM Sans","Noto Sans KR",sans-serif;
-      -webkit-font-smoothing:antialiased;
-    }
-    .wrap { width:min(100%, 760px); margin:0 auto; padding:0 18px 64px; }
-    header { padding:34px 0 22px; border-bottom:1px solid var(--line); }
-    .eyebrow { font-size:10px; letter-spacing:.2em; color:var(--muted); }
-    h1 { margin:9px 0 5px; font-size:22px; line-height:1.2; font-weight:500; letter-spacing:.055em; }
-    .sub { margin:0; color:var(--muted); font-size:11px; letter-spacing:.04em; }
-    nav { display:flex; gap:16px; overflow-x:auto; padding:16px 0 2px; scrollbar-width:none; }
-    nav::-webkit-scrollbar { display:none; }
-    nav a { flex:none; color:#777; text-decoration:none; font-size:12px; }
-    nav a.active { color:#222; }
-    .character { padding-top:34px; scroll-margin-top:12px; }
-    .character-head { display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin-bottom:15px; }
-    .character h2 { margin:0; font-size:17px; font-weight:500; letter-spacing:.02em; }
-    .character-note { color:var(--muted); font-size:10px; }
-    .gallery { display:flex; flex-direction:column; gap:12px; }
-    figure { margin:0; }
-    figure img {
-      display:block; width:100%; height:auto; max-height:none;
-      object-fit:contain; background:#f7f7f7;
-    }
-    figcaption { padding:7px 1px 0; color:var(--muted); font-size:11px; line-height:1.5; }
-    .empty { padding:36px 0; color:var(--muted); font-size:12px; text-align:center; border-top:1px solid var(--line); }
-    footer { margin-top:54px; padding-top:16px; border-top:1px solid var(--line); color:#aaa; font-size:9px; letter-spacing:.16em; }
-    @media (min-width:700px) {
-      .wrap { padding-left:28px; padding-right:28px; }
-      header { padding-top:48px; }
-      h1 { font-size:26px; }
-      .character { padding-top:46px; }
-      .gallery { gap:18px; }
-    }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Sans+KR:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-  <main class="wrap">
-    <header>
-      <div class="eyebrow">PERSONAL COLLECTION</div>
-      <h1>CHARACTER ARCHIVE</h1>
-      <p class="sub">A private collection of original characters</p>
-      <nav id="character-nav" aria-label="캐릭터 목록"></nav>
-    </header>
-    <div id="archive"></div>
-    <footer>END OF COLLECTION</footer>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <header class="site-header">
+    <a class="wordmark" href="#top">WHITE <span>NOËL</span></a>
+    <nav aria-label="주요 메뉴">
+      <a href="#world">WORLD</a>
+      <a href="#characters">CHARACTERS</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-label="WHITE NOËL 메인">
+      <div class="hero-art">
+        <img src="./images/white-noel-main.png" alt="눈 내리는 폐허의 도시 WHITE NOËL 메인 이미지">
+      </div>
+      <div class="hero-caption">
+        <span class="eyebrow">A WINTER THAT NEVER ENDS</span>
+        <p>축복은 재앙이 되었고,<br>겨울은 영원해졌다.</p>
+        <a class="scroll-link" href="#world">SCROLL TO EXPLORE <span>↓</span></a>
+      </div>
+    </section>
+
+    <section class="world section-shell" id="world">
+      <div class="section-kicker">01 / THE WORLD</div>
+      <div class="world-copy">
+        <h1>WHITE NOËL</h1>
+        <p>끝나지 않는 겨울, 눈 아래 잠긴 세계.</p>
+        <div class="thin-rule"></div>
+        <p class="world-sub">이곳에 세계관의 개요를 추가할 수 있습니다.<br>현재는 메인 비주얼과 캐릭터 아카이브 중심으로 구성되어 있습니다.</p>
+      </div>
+    </section>
+
+    <section class="characters section-shell" id="characters">
+      <div class="section-kicker">02 / CHARACTER FILES</div>
+      <div class="section-heading">
+        <h2>CHARACTERS</h2>
+        <p>기록된 인물들</p>
+      </div>
+      <div id="character-list" class="character-list"></div>
+    </section>
   </main>
+
+  <footer class="site-footer">
+    <span>WHITE NOËL</span>
+    <span>END OF ARCHIVE</span>
+  </footer>
   <script src="./gallery.js"></script>
   <script>
-    const archive = document.getElementById("archive");
-    const nav = document.getElementById("character-nav");
-    const characters = window.CHARACTERS || [];
+    const list = document.getElementById("character-list");
+    (window.CHARACTERS || []).forEach((character, index) => {
+      const article = document.createElement("article");
+      article.className = "character-card";
+      article.id = "character-" + (index + 1);
 
-    if (!characters.length) {
-      archive.innerHTML = '<p class="empty">아직 등록된 이미지가 없습니다.</p>';
-    }
+      const visual = document.createElement("div");
+      visual.className = "character-visual";
+      const image = document.createElement("img");
+      image.src = character.image;
+      image.alt = character.alt || character.name;
+      image.loading = "lazy";
+      visual.appendChild(image);
 
-    characters.forEach((character, index) => {
-      const id = "character-" + (index + 1);
-      const link = document.createElement("a");
-      link.href = "#" + id;
-      link.textContent = character.name;
-      if (index === 0) link.className = "active";
-      nav.appendChild(link);
+      const details = document.createElement("div");
+      details.className = "character-details";
+      const number = document.createElement("span");
+      number.className = "character-number";
+      number.textContent = "FILE 0" + (index + 1);
+      const name = document.createElement("h3");
+      name.textContent = character.name;
+      const line = document.createElement("div");
+      line.className = "detail-line";
+      const description = document.createElement("p");
+      description.textContent = character.description || "캐릭터 소개를 추가할 수 있습니다.";
+      details.append(number, name, line, description);
 
-      const section = document.createElement("section");
-      section.className = "character";
-      section.id = id;
-
-      const head = document.createElement("div");
-      head.className = "character-head";
-      const title = document.createElement("h2");
-      title.textContent = character.name;
-      head.appendChild(title);
-
-      if (character.note) {
-        const note = document.createElement("span");
-        note.className = "character-note";
-        note.textContent = character.note;
-        head.appendChild(note);
-      }
-
-      const gallery = document.createElement("div");
-      gallery.className = "gallery";
-
-      (character.images || []).forEach(item => {
-        const figure = document.createElement("figure");
-        const img = document.createElement("img");
-        img.src = item.src;
-        img.alt = item.alt || character.name;
-        img.loading = "lazy";
-        img.decoding = "async";
-        figure.appendChild(img);
-
-        if (item.caption) {
-          const caption = document.createElement("figcaption");
-          caption.textContent = item.caption;
-          figure.appendChild(caption);
-        }
-        gallery.appendChild(figure);
-      });
-
-      section.appendChild(head);
-      section.appendChild(gallery);
-      archive.appendChild(section);
+      article.append(visual, details);
+      list.appendChild(article);
     });
   </script>
 </body>

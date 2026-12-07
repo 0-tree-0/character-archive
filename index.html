@@ -12,99 +12,7 @@
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-  <div class="ambient ambient-one"></div>
-  <div class="ambient ambient-two"></div>
-
-  <header class="site-header">
-    <a class="wordmark" href="#top">WHITE <span>NOËL</span></a>
-    <nav aria-label="주요 메뉴">
-      <a href="#world">WORLD</a>
-      <a href="#characters">CHARACTERS</a>
-    </nav>
-  </header>
-
-  <main id="top">
-    <section class="hero" aria-label="WHITE NOËL 메인">
-      <div class="hero-art">
-        <img src="./images/white-noel-main.png" alt="눈 내리는 폐허의 도시 WHITE NOËL 메인 이미지">
-      </div>
-      <div class="hero-caption">
-        <span class="eyebrow">A WINTER THAT NEVER ENDS</span>
-        <p>축복은 재앙이 되었고,<br>겨울은 영원해졌다.</p>
-        <a class="scroll-link" href="#world">SCROLL TO EXPLORE <span>↓</span></a>
-      </div>
-    </section>
-
-<section class="world section-shell" id="world">
-  <div class="section-kicker">01 / THE WORLD</div>
-
-  <div class="world-copy">
-    <h1>THE FOUR FACTIONS</h1>
-    <p>끝나지 않는 겨울, 네 개의 세력.</p>
-  </div>
-
-  <div class="world-map">
-    <img
-      src="./images/world-factions.png"
-      alt="WHITE NOËL 네 개의 세력과 중앙구역"
-    >
-  </div>
-</section>
-
-
-    <section class="characters section-shell" id="characters">
-      <div class="section-kicker">02 / CHARACTER FILES</div>
-      <div class="section-heading">
-        <h2>CHARACTERS</h2>
-        <p>기록된 인물들</p>
-      </div>
-      <div id="character-list" class="character-list"></div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <span>WHITE NOËL</span>
-    <span>END OF ARCHIVE</span>
-  </footer>
-  <script src="./gallery.js"></script>
-  <script>
-    const list = document.getElementById("character-list");
-    (window.CHARACTERS || []).forEach((character, index) => {
-      const article = document.createElement("article");
-      article.className = "character-card";
-      article.id = "character-" + (index + 1);
-
-      const visual = document.createElement("div");
-      visual.className = "character-visual";
-      const image = document.createElement("img");
-      image.src = character.image;
-      image.alt = character.alt || character.name;
-      image.loading = "lazy";
-      visual.appendChild(image);
-
-      const details = document.createElement("div");
-      details.className = "character-details";
-      const number = document.createElement("span");
-      number.className = "character-number";
-      number.textContent = "FILE 0" + (index + 1);
-      const name = document.createElement("h3");
-      name.textContent = character.name;
-      const line = document.createElement("div");
-      line.className = "detail-line";
-      const description = document.createElement("p");
-      description.textContent = character.description || "캐릭터 소개를 추가할 수 있습니다.";
-      details.append(number, name, line, description);
-
-      visual.addEventListener("click", () => {
-  article.classList.toggle("is-open");
-});
-
-article.append(visual, details);
-list.appendChild(article);
-    });
-  </script>
-
-<!-- WHITE NOËL MUSIC PLAYER -->
+  <!-- WHITE NOËL MUSIC PLAYER -->
 <div class="bgm-player">
   <div class="bgm-info">
     <span class="bgm-label">WHITE NOËL</span>
@@ -206,6 +114,97 @@ bgm.addEventListener("ended", () => {
 bgm.volume = 0.4;
 loadTrack(0);
 </script>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <header class="site-header">
+    <a class="wordmark" href="#top">WHITE <span>NOËL</span></a>
+    <nav aria-label="주요 메뉴">
+      <a href="#world">WORLD</a>
+      <a href="#characters">CHARACTERS</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-label="WHITE NOËL 메인">
+      <div class="hero-art">
+        <img src="./images/white-noel-main.png" alt="눈 내리는 폐허의 도시 WHITE NOËL 메인 이미지">
+      </div>
+      <div class="hero-caption">
+        <span class="eyebrow">A WINTER THAT NEVER ENDS</span>
+        <p>축복은 재앙이 되었고,<br>겨울은 영원해졌다.</p>
+        <a class="scroll-link" href="#world">SCROLL TO EXPLORE <span>↓</span></a>
+      </div>
+    </section>
+
+<section class="world section-shell" id="world">
+  <div class="section-kicker">01 / THE WORLD</div>
+
+  <div class="world-copy">
+    <h1>THE FOUR FACTIONS</h1>
+    <p>끝나지 않는 겨울, 네 개의 세력.</p>
+  </div>
+
+  <div class="world-map">
+    <img
+      src="./images/world-factions.png"
+      alt="WHITE NOËL 네 개의 세력과 중앙구역"
+    >
+  </div>
+</section>
+
+
+    <section class="characters section-shell" id="characters">
+      <div class="section-kicker">02 / CHARACTER FILES</div>
+      <div class="section-heading">
+        <h2>CHARACTERS</h2>
+        <p>기록된 인물들</p>
+      </div>
+      <div id="character-list" class="character-list"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>WHITE NOËL</span>
+    <span>END OF ARCHIVE</span>
+  </footer>
+  <script src="./gallery.js"></script>
+  <script>
+    const list = document.getElementById("character-list");
+    (window.CHARACTERS || []).forEach((character, index) => {
+      const article = document.createElement("article");
+      article.className = "character-card";
+      article.id = "character-" + (index + 1);
+
+      const visual = document.createElement("div");
+      visual.className = "character-visual";
+      const image = document.createElement("img");
+      image.src = character.image;
+      image.alt = character.alt || character.name;
+      image.loading = "lazy";
+      visual.appendChild(image);
+
+      const details = document.createElement("div");
+      details.className = "character-details";
+      const number = document.createElement("span");
+      number.className = "character-number";
+      number.textContent = "FILE 0" + (index + 1);
+      const name = document.createElement("h3");
+      name.textContent = character.name;
+      const line = document.createElement("div");
+      line.className = "detail-line";
+      const description = document.createElement("p");
+      description.textContent = character.description || "캐릭터 소개를 추가할 수 있습니다.";
+      details.append(number, name, line, description);
+
+      visual.addEventListener("click", () => {
+  article.classList.toggle("is-open");
+});
+
+article.append(visual, details);
+list.appendChild(article);
+    });
+  </script>
 
   
 </body>

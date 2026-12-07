@@ -250,14 +250,17 @@ body::before {
 }
 
 .bgm-controls button {
-  width: 25px;
-  height: 25px;
+  width: 30px;
+  height: 30px;
   border: 1px solid rgba(180, 215, 240, 0.35);
   border-radius: 50%;
   background: transparent;
   color: #dcecff;
   cursor: pointer;
   transition: 0.2s ease;
+   font-size: 9px;
+  padding: 0;
+  line-height: 1;
 }
 
 .bgm-controls button:hover {
@@ -270,7 +273,9 @@ body::before {
   height: 36px;
   background: rgba(150, 195, 230, 0.15);
   border-color: rgba(210, 235, 255, 0.6);
-  font-size: 12px;
+  font-size: 11px;
+  padding: 0;
+  line-height: 1;
 }
 
 .bgm-volume {

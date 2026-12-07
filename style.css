@@ -135,7 +135,18 @@ body::before {
 .character-card:nth-child(even) .character-visual { order: 2; }
 .character-visual { overflow: hidden; background: #111e2d; }
 .character-visual img { display: block; width: 100%; height: auto; }
-.character-details { padding: 14px 8px; }
+.character-details {
+  display: none;
+  padding: 14px 8px;
+}
+
+.character-card.is-open .character-details {
+  display: block;
+}
+
+.character-visual {
+  cursor: pointer;
+}
 .character-details h3 {
   margin: 12px 0 16px;
   color: #f0f4f8;

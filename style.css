@@ -205,13 +205,10 @@ body::before {
   padding: 14px 24px;
   box-sizing: border-box;
 
- .bgm-player {
-  display: flex;
-  flex-direction: row;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  justify-content: center;
-  gap: 30px;
-}
+  gap: 20px;
 
   background: rgba(10, 20, 38, 0.88);
   border: 1px solid rgba(180, 215, 240, 0.3);
@@ -224,8 +221,9 @@ body::before {
 .bgm-info {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
   gap: 6px;
+  min-width: 0;
 }
 
 .bgm-label {
@@ -238,6 +236,7 @@ body::before {
   font-size: 15px;
   letter-spacing: 1px;
   color: #f2f7ff;
+  white-space: nowrap;
 }
 
 .bgm-controls {
@@ -245,6 +244,7 @@ body::before {
   align-items: center;
   justify-content: center;
   gap: 22px;
+  justify-self: center;
 }
 
 .bgm-controls button {
@@ -272,11 +272,12 @@ body::before {
 }
 
 .bgm-volume {
-  width: 100%;
+  width: auto;
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-end;
   gap: 12px;
+  justify-self: end;
 }
 
 .bgm-volume span {
@@ -289,4 +290,27 @@ body::before {
   width: 110px;
   accent-color: #a9c9e5;
   cursor: pointer;
+}
+
+@media (max-width: 620px) {
+  .bgm-player {
+    grid-template-columns: 1fr auto;
+    gap: 14px;
+    padding: 14px;
+  }
+
+  .bgm-info {
+    grid-column: 1;
+  }
+
+  .bgm-controls {
+    grid-column: 2;
+    grid-row: 1;
+    gap: 10px;
+  }
+
+  .bgm-volume {
+    grid-column: 1 / -1;
+    justify-self: center;
+  }
 }

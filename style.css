@@ -316,3 +316,29 @@ body::before {
     justify-self: center;
   }
 }
+
+/* 좁은 화면에서 헤더 재배치 */
+@media (max-width: 900px) {
+  .site-header {
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "logo nav"
+      "player player";
+    height: auto;
+    padding: 14px 0;
+    row-gap: 14px;
+  }
+
+  .wordmark {
+    grid-area: logo;
+  }
+
+  .site-header .bgm-player {
+    grid-area: player;
+    width: 100%;
+  }
+
+  .site-header nav {
+    grid-area: nav;
+  }
+}

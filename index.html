@@ -103,5 +103,111 @@ article.append(visual, details);
 list.appendChild(article);
     });
   </script>
+
+<!-- WHITE NOËL MUSIC PLAYER -->
+<div class="bgm-player">
+  <div class="bgm-info">
+    <span class="bgm-label">WHITE NOËL</span>
+    <span id="bgm-title">1 - Snowlight</span>
+  </div>
+
+  <div class="bgm-controls">
+    <button id="bgm-prev" aria-label="이전 곡">|◀</button>
+    <button id="bgm-toggle" aria-label="재생">▶</button>
+    <button id="bgm-next" aria-label="다음 곡">▶|</button>
+  </div>
+
+  <div class="bgm-volume">
+    <span>VOL</span>
+    <input
+      id="bgm-volume"
+      type="range"
+      min="0"
+      max="1"
+      step="0.01"
+      value="0.4"
+      aria-label="음량 조절"
+    >
+  </div>
+
+  <audio id="bgm"></audio>
+</div>
+
+<script>
+const tracks = [
+  "1-Snowlight",
+  "2-White Reverie",
+  "3-Ivory Dream",
+  "4-Somewhere in White",
+  "5-Winter's Hush",
+  "6-Fading White",
+  "7-Melt Away",
+  "8-After the Snowfall",
+  "9-Softly, Nowhere"
+];
+
+const bgm = document.getElementById("bgm");
+const title = document.getElementById("bgm-title");
+const toggle = document.getElementById("bgm-toggle");
+const prev = document.getElementById("bgm-prev");
+const next = document.getElementById("bgm-next");
+const volume = document.getElementById("bgm-volume");
+
+let currentTrack = 0;
+
+function loadTrack(index) {
+  currentTrack = (index + tracks.length) % tracks.length;
+
+  bgm.src = "./audio/" +
+    encodeURIComponent(tracks[currentTrack]) + ".mp3";
+
+  title.textContent = tracks[currentTrack];
+}
+
+async function playTrack() {
+  try {
+    await bgm.play();
+    toggle.textContent = "Ⅱ";
+    toggle.setAttribute("aria-label", "일시정지");
+  } catch (error) {
+    console.error("음악 재생 실패:", error);
+  }
+}
+
+toggle.addEventListener("click", () => {
+  if (bgm.paused) {
+    playTrack();
+  } else {
+    bgm.pause();
+    toggle.textContent = "▶";
+    toggle.setAttribute("aria-label", "재생");
+  }
+});
+
+prev.addEventListener("click", () => {
+  loadTrack(currentTrack - 1);
+  playTrack();
+});
+
+next.addEventListener("click", () => {
+  loadTrack(currentTrack + 1);
+  playTrack();
+});
+
+volume.addEventListener("input", () => {
+  bgm.volume = Number(volume.value);
+});
+
+bgm.addEventListener("ended", () => {
+  loadTrack(currentTrack + 1);
+  playTrack();
+});
+
+bgm.volume = 0.4;
+loadTrack(0);
+</script>
+
+  
 </body>
+  
 </html>

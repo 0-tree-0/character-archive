@@ -95,8 +95,12 @@
       description.textContent = character.description || "캐릭터 소개를 추가할 수 있습니다.";
       details.append(number, name, line, description);
 
-      article.append(visual, details);
-      list.appendChild(article);
+      visual.addEventListener("click", () => {
+  article.classList.toggle("is-open");
+});
+
+article.append(visual, details);
+list.appendChild(article);
     });
   </script>
 </body>

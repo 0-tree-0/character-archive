@@ -94,8 +94,8 @@ body::before {
 .world {
   padding: 34px 0 84px;
   border-top: 1px solid var(--line);
-  display: grid;
-  grid-template-columns: 1fr 2fr;
+  display: flex;
+  flex-direction: column;
   gap: 24px;
 }
 .world-map {

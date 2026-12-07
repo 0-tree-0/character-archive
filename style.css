@@ -294,28 +294,63 @@ body::before {
   cursor: pointer;
 }
 
+
 @media (max-width: 620px) {
   .bgm-player {
-    grid-template-columns: 1fr auto;
-    gap: 14px;
-    padding: 8px 12px;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 10px;
+    min-height: 44px;
   }
 
   .bgm-info {
-    grid-column: 1;
+    gap: 3px;
+    min-width: 0;
+  }
+
+  .bgm-label {
+    font-size: 8px;
+    letter-spacing: 2px;
+  }
+
+  #bgm-title {
+    font-size: 12px;
   }
 
   .bgm-controls {
-    grid-column: 2;
-    grid-row: 1;
-    gap: 10px;
+    grid-column: auto;
+    grid-row: auto;
+    gap: 6px;
+  }
+
+  .bgm-controls button {
+    width: 27px;
+    height: 27px;
+    font-size: 10px;
+  }
+
+  #bgm-toggle {
+    width: 32px;
+    height: 32px;
+    font-size: 12px;
   }
 
   .bgm-volume {
-    grid-column: 1 / -1;
-    justify-self: center;
+    grid-column: auto;
+    justify-self: end;
+    gap: 5px;
+  }
+
+  .bgm-volume span {
+    font-size: 8px;
+  }
+
+  #bgm-volume {
+    width: 48px;
   }
 }
+
 
 /* 좁은 화면에서 헤더 재배치 */
 @media (max-width: 1200px) {

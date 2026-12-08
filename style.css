@@ -21,7 +21,7 @@ body {
   background:
     radial-gradient(ellipse at 50% 8%, rgba(83, 116, 150, .24), transparent 38rem),
     linear-gradient(180deg, #07111d 0%, #101f31 48%, #091522 100%);
-  font-family: "Noto Sans KR", sans-serif;
+font-family: serif;
   font-weight: 300;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;

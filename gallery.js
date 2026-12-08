@@ -9,7 +9,7 @@ window.CHARACTERS = [
   },
 
   {
-    name: " ANGEL",
+    name: "ANGEL",
     image: "./images/angel.png",
     alt: "녹빛의 천사.",
     description: "ANGEL — 캐릭터 소개를 이곳에 입력하세요."

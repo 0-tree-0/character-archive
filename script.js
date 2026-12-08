@@ -1,12 +1,7 @@
 
 /* ========================================
-   WHITE NOËL - CHARACTER ARCHIVE
-   Character Gallery + BGM Player
-======================================== */
-
-
-/* ========================================
-   CHARACTER GALLERY
+   WHITE NOËL - CHARACTER GALLERY
+   Responsive Centered Carousel
 ======================================== */
 
 const characters = Array.isArray(window.CHARACTERS)
@@ -16,94 +11,171 @@ const characters = Array.isArray(window.CHARACTERS)
 const characterList = document.getElementById("character-list");
 
 if (characterList) {
-
   characterList.innerHTML = "";
+  characterList.classList.add("character-carousel");
 
   if (characters.length === 0) {
-
     characterList.textContent = "등록된 캐릭터 데이터가 없습니다.";
-
   } else {
+    // 캐러셀 구조
+    const viewport = document.createElement("div");
+    viewport.className = "character-viewport";
 
+    const track = document.createElement("div");
+    track.className = "character-track";
+
+    viewport.appendChild(track);
+    characterList.appendChild(viewport);
+
+    // 이동 컨트롤
+    const controls = document.createElement("div");
+    controls.className = "carousel-controls";
+
+    const prevButton = document.createElement("button");
+    prevButton.type = "button";
+    prevButton.className = "carousel-arrow";
+    prevButton.textContent = "‹";
+    prevButton.setAttribute("aria-label", "이전 캐릭터");
+
+    const currentName = document.createElement("span");
+    currentName.className = "carousel-current-name";
+
+    const nextButton = document.createElement("button");
+    nextButton.type = "button";
+    nextButton.className = "carousel-arrow";
+    nextButton.textContent = "›";
+    nextButton.setAttribute("aria-label", "다음 캐릭터");
+
+    controls.append(prevButton, currentName, nextButton);
+    characterList.appendChild(controls);
+
+    // 캐릭터 상세 정보 영역
+    const detailsPanel = document.createElement("section");
+    detailsPanel.className = "character-paper";
+    detailsPanel.hidden = true;
+    detailsPanel.setAttribute("aria-live", "polite");
+
+    characterList.appendChild(detailsPanel);
+
+    let currentIndex = 0;
+
+    // 카드 생성
     characters.forEach((character, index) => {
-
       const card = document.createElement("article");
       card.className = "character-card";
-      card.id = "character-" + (index + 1);
 
-      // 이미지 선택 영역
       const visual = document.createElement("button");
-      visual.className = "character-visual";
       visual.type = "button";
-      visual.setAttribute("aria-expanded", "false");
+      visual.className = "character-visual";
+      visual.setAttribute("aria-label", character.name + " 선택");
 
-      // 이미지
       const image = document.createElement("img");
       image.src = character.image;
       image.alt = character.alt || character.name;
-      image.loading = "lazy";
+      image.loading = index < 3 ? "eager" : "lazy";
 
       image.addEventListener("error", () => {
         console.error("이미지를 불러오지 못했습니다:", character.image);
       });
 
-      // 캐릭터 이름
       const name = document.createElement("span");
       name.className = "character-name";
       name.textContent = character.name;
 
-      visual.append(image, name);
+      visual.append(image);
+      card.append(visual, name);
+      track.appendChild(card);
 
-      // 상세 정보
-      const details = document.createElement("div");
-      details.className = "character-details";
-
-      const number = document.createElement("span");
-      number.className = "character-number";
-      number.textContent = "FILE " + String(index + 1).padStart(2, "0");
-
-      const heading = document.createElement("h3");
-      heading.textContent = character.name;
-
-      const line = document.createElement("div");
-      line.className = "detail-line";
-
-      const description = document.createElement("p");
-      description.textContent =
-        character.description || "캐릭터 소개를 추가할 수 있습니다.";
-
-      details.append(number, heading, line, description);
-
-      // 캐릭터 선택
       visual.addEventListener("click", () => {
-
-        const wasOpen = card.classList.contains("is-open");
-
-        document.querySelectorAll(".character-card").forEach(item => {
-          item.classList.remove("is-open");
-
-          const button = item.querySelector(".character-visual");
-
-          if (button) {
-            button.setAttribute("aria-expanded", "false");
-          }
-        });
-
-        if (!wasOpen) {
-          card.classList.add("is-open");
-          visual.setAttribute("aria-expanded", "true");
-        }
-
+        selectCharacter(index, true);
       });
-
-      card.append(visual, details);
-      characterList.appendChild(card);
-
     });
 
-  }
+    const cards = Array.from(track.children);
 
+    // 캐러셀 위치 계산
+    function updatePosition() {
+      const activeCard = cards[currentIndex];
+
+      if (!activeCard) return;
+
+      const offset =
+        viewport.clientWidth / 2 -
+        (activeCard.offsetLeft + activeCard.offsetWidth / 2);
+
+      track.style.transform = `translateX(${offset}px)`;
+    }
+
+    // 캐릭터 선택
+    function selectCharacter(index, showDetails = true) {
+      currentIndex =
+        (index + characters.length) % characters.length;
+
+      cards.forEach((card, i) => {
+        const active = i === currentIndex;
+
+        card.classList.toggle("is-active", active);
+
+        const button = card.querySelector(".character-visual");
+        button.setAttribute("aria-pressed", String(active));
+      });
+
+      const character = characters[currentIndex];
+
+      currentName.textContent = character.name;
+
+      if (showDetails) {
+        detailsPanel.hidden = false;
+        detailsPanel.innerHTML = "";
+
+        const number = document.createElement("span");
+        number.className = "paper-number";
+        number.textContent =
+          "ARCHIVE FILE / " +
+          String(currentIndex + 1).padStart(2, "0");
+
+        const heading = document.createElement("h3");
+        heading.textContent = character.name;
+
+        const line = document.createElement("div");
+        line.className = "paper-divider";
+
+        const description = document.createElement("p");
+        description.textContent =
+          character.description ||
+          "캐릭터 소개를 추가할 수 있습니다.";
+
+        detailsPanel.append(number, heading, line, description);
+      }
+
+      requestAnimationFrame(updatePosition);
+    }
+
+    // 좌우 이동
+    prevButton.addEventListener("click", () => {
+      selectCharacter(currentIndex - 1, true);
+    });
+
+    nextButton.addEventListener("click", () => {
+      selectCharacter(currentIndex + 1, true);
+    });
+
+    // 화면 크기 변경 대응
+    let resizeFrame;
+
+    window.addEventListener("resize", () => {
+      cancelAnimationFrame(resizeFrame);
+      resizeFrame = requestAnimationFrame(updatePosition);
+    });
+
+    // 초기화
+    selectCharacter(0, false);
+
+    // 이미지 로딩 이후 위치 재계산
+    window.addEventListener("load", updatePosition);
+  }
 }
+
 
 
 /* ========================================

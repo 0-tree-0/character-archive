@@ -34,7 +34,7 @@
 
       <div class="bgm-info">
         <span class="bgm-label">WHITE NOËL</span>
-        <span id="bgm-title">1 - Snowlight</span>
+        <span id="bgm-title">Snowlight</span>
       </div>
 
       <div class="bgm-controls">
@@ -45,6 +45,7 @@
 
       <div class="bgm-volume">
         <span>VOL</span>
+
         <input
           id="bgm-volume"
           type="range"
@@ -66,7 +67,6 @@
     </nav>
 
   </header>
-
 
   <main id="top">
 
@@ -99,7 +99,6 @@
 
     </section>
 
-
     <!-- WORLD -->
     <section class="world section-shell" id="world">
 
@@ -126,7 +125,6 @@
 
     </section>
 
-
     <!-- CHARACTERS -->
     <section class="characters section-shell" id="characters">
 
@@ -143,6 +141,8 @@
       </div>
 
       <!-- CHARACTER LIST -->
+      <!-- gallery.js의 캐릭터 데이터를 script.js가 자동으로 출력 -->
+
       <div
         id="character-list"
         class="character-list"
@@ -153,7 +153,6 @@
 
   </main>
 
-
   <!-- FOOTER -->
   <footer class="site-footer">
 
@@ -163,287 +162,11 @@
 
   </footer>
 
-
   <!-- CHARACTER DATA -->
   <script src="./gallery.js"></script>
 
+  <!-- CHARACTER DISPLAY + BGM PLAYER -->
+  <script src="./script.js"></script>
 
-  <!-- CHARACTER DISPLAY -->
-  <script>
-
-    const list = document.getElementById("character-list");
-
-    const characters = window.CHARACTERS || [];
-
-    characters.forEach((character, index) => {
-
-      // CHARACTER CARD
-      const article = document.createElement("article");
-
-      article.className = "character-card";
-
-      article.id = "character-" + (index + 1);
-
-
-      // CHARACTER IMAGE
-      const visual = document.createElement("div");
-
-      visual.className = "character-visual";
-
-      visual.setAttribute("role", "button");
-
-      visual.setAttribute("tabindex", "0");
-
-      visual.setAttribute(
-        "aria-label",
-        character.name + " 캐릭터 선택"
-      );
-
-
-      const image = document.createElement("img");
-
-      image.src = character.image;
-
-      image.alt = character.alt || character.name;
-
-      image.loading = "lazy";
-
-
-      visual.appendChild(image);
-
-
-      // CHARACTER INFORMATION
-      const details = document.createElement("div");
-
-      details.className = "character-details";
-
-
-      // FILE NUMBER
-      const number = document.createElement("span");
-
-      number.className = "character-number";
-
-      number.textContent =
-        "FILE " + String(index + 1).padStart(2, "0");
-
-
-      // CHARACTER NAME
-      const name = document.createElement("h3");
-
-      name.textContent = character.name;
-
-
-      // DIVIDER
-      const line = document.createElement("div");
-
-      line.className = "detail-line";
-
-
-      // DESCRIPTION
-      const description = document.createElement("p");
-
-      description.textContent =
-        character.description ||
-        "캐릭터 소개를 추가할 수 있습니다.";
-
-
-      details.append(
-        number,
-        name,
-        line,
-        description
-      );
-
-
-      // CHARACTER SELECTION
-      function selectCharacter() {
-
-        document.querySelectorAll(".character-card")
-          .forEach(card => {
-
-            card.classList.remove("is-open");
-
-          });
-
-        article.classList.add("is-open");
-
-        article.scrollIntoView({
-          behavior: "smooth",
-          block: "nearest",
-          inline: "center"
-        });
-
-      }
-
-
-      visual.addEventListener("click", selectCharacter);
-
-      visual.addEventListener("keydown", event => {
-
-        if (
-          event.key === "Enter" ||
-          event.key === " "
-        ) {
-
-          event.preventDefault();
-
-          selectCharacter();
-
-        }
-
-      });
-
-
-      // ADD ELEMENTS
-      article.append(
-        visual,
-        details
-      );
-
-      list.appendChild(article);
-
-    });
-
-  </script>
-
-
-  <!-- BGM PLAYER SCRIPT -->
-  <script>
-
-    const tracks = [
-      "1-Snowlight",
-      "2-White Reverie",
-      "3-Ivory Dream",
-      "4-Somewhere in White",
-      "5-Winter's Hush",
-      "6-Fading White",
-      "7-Melt Away",
-      "8-After the Snowfall",
-      "9-Softly, Nowhere"
-    ];
-
-    const bgm = document.getElementById("bgm");
-
-    const title = document.getElementById("bgm-title");
-
-    const toggle = document.getElementById("bgm-toggle");
-
-    const prev = document.getElementById("bgm-prev");
-
-    const next = document.getElementById("bgm-next");
-
-    const volume = document.getElementById("bgm-volume");
-
-    let currentTrack = 0;
-
-
-    // LOAD TRACK
-    function loadTrack(index) {
-
-      currentTrack =
-        (index + tracks.length) % tracks.length;
-
-      bgm.src =
-        "./audio/audio/" +
-        encodeURIComponent(tracks[currentTrack]) +
-        ".mp3";
-
-      title.textContent = tracks[currentTrack];
-
-    }
-
-
-    // PLAY MUSIC
-    async function playTrack() {
-
-      try {
-
-        await bgm.play();
-
-        toggle.textContent = "Ⅱ";
-
-        toggle.setAttribute(
-          "aria-label",
-          "일시정지"
-        );
-
-      } catch (error) {
-
-        console.error("음악 재생 실패:", error);
-
-      }
-
-    }
-
-
-    // PLAY / PAUSE
-    toggle.addEventListener("click", () => {
-
-      if (bgm.paused) {
-
-        playTrack();
-
-      } else {
-
-        bgm.pause();
-
-        toggle.textContent = "▶";
-
-        toggle.setAttribute(
-          "aria-label",
-          "재생"
-        );
-
-      }
-
-    });
-
-
-    // PREVIOUS TRACK
-    prev.addEventListener("click", () => {
-
-      loadTrack(currentTrack - 1);
-
-      playTrack();
-
-    });
-
-
-    // NEXT TRACK
-    next.addEventListener("click", () => {
-
-      loadTrack(currentTrack + 1);
-
-      playTrack();
-
-    });
-
-
-    // VOLUME
-    volume.addEventListener("input", () => {
-
-      bgm.volume = Number(volume.value);
-
-    });
-
-
-    // AUTO NEXT
-    bgm.addEventListener("ended", () => {
-
-      loadTrack(currentTrack + 1);
-
-      playTrack();
-
-    });
-
-
-    // INITIALIZE
-    bgm.volume = 0.4;
-
-    loadTrack(0);
-
-  </script>
-<script src="./gallery.js"></script>
-<script src="./script.js"></script>
 </body>
 </html>

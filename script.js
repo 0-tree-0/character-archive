@@ -1,157 +1,180 @@
+
 /* ========================================
    WHITE NOËL - CHARACTER GALLERY
-   Responsive Character Carousel
+   Responsive Centered Carousel
 ======================================== */
 
-(() => {
-  const characters = Array.isArray(window.CHARACTERS) ? window.CHARACTERS : [];
-  const characterList = document.getElementById("character-list");
+const characters = Array.isArray(window.CHARACTERS)
+  ? window.CHARACTERS
+  : [];
 
-  if (!characterList) return;
+const characterList = document.getElementById("character-list");
 
+if (characterList) {
   characterList.innerHTML = "";
+  characterList.classList.add("character-carousel");
 
   if (characters.length === 0) {
     characterList.textContent = "등록된 캐릭터 데이터가 없습니다.";
-    return;
-  }
+  } else {
+    // 캐러셀 구조
+    const viewport = document.createElement("div");
+    viewport.className = "character-viewport";
 
-  characterList.classList.add("character-carousel");
+    const track = document.createElement("div");
+    track.className = "character-track";
 
-  const viewport = document.createElement("div");
-  viewport.className = "character-viewport";
-  viewport.setAttribute("aria-label", "캐릭터 이미지");
+    viewport.appendChild(track);
+    characterList.appendChild(viewport);
 
-  const track = document.createElement("div");
-  track.className = "character-track";
-  viewport.appendChild(track);
+    // 이동 컨트롤
+    const controls = document.createElement("div");
+    controls.className = "carousel-controls";
 
-  const controls = document.createElement("div");
-  controls.className = "carousel-controls";
+    const prevButton = document.createElement("button");
+    prevButton.type = "button";
+    prevButton.className = "carousel-arrow";
+    prevButton.textContent = "‹";
+    prevButton.setAttribute("aria-label", "이전 캐릭터");
 
-  const prevButton = document.createElement("button");
-  prevButton.type = "button";
-  prevButton.className = "carousel-arrow";
-  prevButton.textContent = "‹";
-  prevButton.setAttribute("aria-label", "이전 캐릭터");
+    const currentName = document.createElement("span");
+    currentName.className = "carousel-current-name";
 
-  const currentName = document.createElement("span");
-  currentName.className = "carousel-current-name";
-  currentName.setAttribute("aria-live", "polite");
+    const nextButton = document.createElement("button");
+    nextButton.type = "button";
+    nextButton.className = "carousel-arrow";
+    nextButton.textContent = "›";
+    nextButton.setAttribute("aria-label", "다음 캐릭터");
 
-  const nextButton = document.createElement("button");
-  nextButton.type = "button";
-  nextButton.className = "carousel-arrow";
-  nextButton.textContent = "›";
-  nextButton.setAttribute("aria-label", "다음 캐릭터");
+    controls.append(prevButton, currentName, nextButton);
+    characterList.appendChild(controls);
 
-  controls.append(prevButton, currentName, nextButton);
+    // 캐릭터 상세 정보 영역
+    const detailsPanel = document.createElement("section");
+    detailsPanel.className = "character-paper";
+    detailsPanel.hidden = true;
+    detailsPanel.setAttribute("aria-live", "polite");
 
-  const detailsPanel = document.createElement("section");
-  detailsPanel.className = "character-paper";
-  detailsPanel.setAttribute("aria-live", "polite");
-  detailsPanel.setAttribute("aria-label", "캐릭터 상세 정보");
+    characterList.appendChild(detailsPanel);
 
-  characterList.append(viewport, controls, detailsPanel);
+    let currentIndex = 0;
 
-  characters.forEach((character, index) => {
-    const card = document.createElement("article");
-    card.className = "character-card";
+    // 카드 생성
+    characters.forEach((character, index) => {
+      const card = document.createElement("article");
+      card.className = "character-card";
 
-    const visual = document.createElement("button");
-    visual.type = "button";
-    visual.className = "character-visual";
-    visual.setAttribute("aria-label", `${character.name || "캐릭터"} 선택`);
-    visual.setAttribute("aria-pressed", "false");
+      const visual = document.createElement("button");
+      visual.type = "button";
+      visual.className = "character-visual";
+      visual.setAttribute("aria-label", character.name + " 선택");
 
-    const image = document.createElement("img");
-    image.src = character.image || "";
-    image.alt = character.alt || character.name || "캐릭터 이미지";
-    image.loading = index < 2 ? "eager" : "lazy";
-    image.addEventListener("error", () => {
-      console.error("캐릭터 이미지를 불러오지 못했습니다:", character.image);
+      const image = document.createElement("img");
+      image.src = character.image;
+      image.alt = character.alt || character.name;
+      image.loading = index < 3 ? "eager" : "lazy";
+
+      image.addEventListener("error", () => {
+        console.error("이미지를 불러오지 못했습니다:", character.image);
+      });
+
+      const name = document.createElement("span");
+      name.className = "character-name";
+      name.textContent = character.name;
+
+      visual.append(image);
+      card.append(visual, name);
+      track.appendChild(card);
+
+      visual.addEventListener("click", () => {
+        selectCharacter(index, true);
+      });
     });
 
-    const name = document.createElement("span");
-    name.className = "character-name";
-    name.textContent = character.name || `CHARACTER ${index + 1}`;
+    const cards = Array.from(track.children);
 
-    visual.appendChild(image);
-    card.append(visual, name);
-    track.appendChild(card);
-  });
+    // 캐러셀 위치 계산
+    function updatePosition() {
+      const activeCard = cards[currentIndex];
 
-  const cards = Array.from(track.children);
-  let currentIndex = 0;
-  let resizeFrame = 0;
+      if (!activeCard) return;
 
-  function updatePosition() {
-    const activeCard = cards[currentIndex];
-    if (!activeCard) return;
+      const offset =
+        viewport.clientWidth / 2 -
+        (activeCard.offsetLeft + activeCard.offsetWidth / 2);
 
-    const viewportCenter = viewport.clientWidth / 2;
-    const cardCenter = activeCard.offsetLeft + activeCard.offsetWidth / 2;
-    track.style.transform = `translate3d(${viewportCenter - cardCenter}px, 0, 0)`;
-  }
+      track.style.transform = `translateX(${offset}px)`;
+    }
 
-  function renderDetails(character, index) {
-    detailsPanel.replaceChildren();
+    // 캐릭터 선택
+    function selectCharacter(index, showDetails = true) {
+      currentIndex =
+        (index + characters.length) % characters.length;
 
-    const number = document.createElement("span");
-    number.className = "paper-number";
-    number.textContent = `ARCHIVE FILE / ${String(index + 1).padStart(2, "0")}`;
+      cards.forEach((card, i) => {
+        const active = i === currentIndex;
 
-    const heading = document.createElement("h3");
-    heading.textContent = character.name || `CHARACTER ${index + 1}`;
+        card.classList.toggle("is-active", active);
 
-    const divider = document.createElement("div");
-    divider.className = "paper-divider";
+        const button = card.querySelector(".character-visual");
+        button.setAttribute("aria-pressed", String(active));
+      });
 
-    const description = document.createElement("p");
-    description.textContent =
-      character.description || "캐릭터 소개를 추가할 수 있습니다.";
+      const character = characters[currentIndex];
 
-    detailsPanel.append(number, heading, divider, description);
-  }
+      currentName.textContent = character.name;
 
-  function selectCharacter(index) {
-    currentIndex = (index + characters.length) % characters.length;
+      if (showDetails) {
+        detailsPanel.hidden = false;
+        detailsPanel.innerHTML = "";
 
-    cards.forEach((card, cardIndex) => {
-      const active = cardIndex === currentIndex;
-      card.classList.toggle("is-active", active);
-      const button = card.querySelector(".character-visual");
-      if (button) button.setAttribute("aria-pressed", String(active));
+        const number = document.createElement("span");
+        number.className = "paper-number";
+        number.textContent =
+          "ARCHIVE FILE / " +
+          String(currentIndex + 1).padStart(2, "0");
+
+        const heading = document.createElement("h3");
+        heading.textContent = character.name;
+
+        const line = document.createElement("div");
+        line.className = "paper-divider";
+
+        const description = document.createElement("p");
+        description.textContent =
+          character.description ||
+          "캐릭터 소개를 추가할 수 있습니다.";
+
+        detailsPanel.append(number, heading, line, description);
+      }
+
+      requestAnimationFrame(updatePosition);
+    }
+
+    // 좌우 이동
+    prevButton.addEventListener("click", () => {
+      selectCharacter(currentIndex - 1, true);
     });
 
-    const selected = characters[currentIndex];
-    currentName.textContent = selected.name || `CHARACTER ${currentIndex + 1}`;
-    renderDetails(selected, currentIndex);
-
-    requestAnimationFrame(updatePosition);
-  }
-
-  cards.forEach((card, index) => {
-    card.querySelector(".character-visual").addEventListener("click", () => {
-      selectCharacter(index);
+    nextButton.addEventListener("click", () => {
+      selectCharacter(currentIndex + 1, true);
     });
-  });
 
-  prevButton.addEventListener("click", () => selectCharacter(currentIndex - 1));
-  nextButton.addEventListener("click", () => selectCharacter(currentIndex + 1));
+    // 화면 크기 변경 대응
+    let resizeFrame;
 
-  window.addEventListener("resize", () => {
-    cancelAnimationFrame(resizeFrame);
-    resizeFrame = requestAnimationFrame(updatePosition);
-  });
+    window.addEventListener("resize", () => {
+      cancelAnimationFrame(resizeFrame);
+      resizeFrame = requestAnimationFrame(updatePosition);
+    });
 
-  cards.forEach(card => {
-    const image = card.querySelector("img");
-    if (image) image.addEventListener("load", updatePosition);
-  });
+    // 초기화: 첫 번째 캐릭터와 기록지를 함께 표시
+    selectCharacter(0, true);
 
-  selectCharacter(0);
-})();
+    // 이미지 로딩 이후 위치 재계산
+    window.addEventListener("load", updatePosition);
+  }
+}
 
 
 

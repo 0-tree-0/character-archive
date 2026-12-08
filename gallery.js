@@ -5,7 +5,8 @@ window.CHARACTERS = [
     name: "SNOW",
     image: "./images/snow.png",
     alt: "흰 머리의 인물이 구름에 눈을 가린 채 지구를 들고 있는 모습",
-    description: "SNOW — 캐릭터 소개를 이곳에 입력하세요." },
+    description: "SNOW — 캐릭터 소개를 이곳에 입력하세요."
+  },
 
   {
     name: " ANGEL",

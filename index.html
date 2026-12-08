@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="ko">
 <head>
@@ -5,210 +6,443 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#091321">
   <meta name="description" content="WHITE NOËL — Character Archive">
+
   <title>WHITE NOËL | Character Archive</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Sans+KR:wght@300;400;500;600&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="./style.css">
 </head>
+
 <body>
-  
 
   <div class="ambient ambient-one"></div>
   <div class="ambient ambient-two"></div>
 
- <header class="site-header">
-  <a class="wordmark" href="#top">WHITE <span>NOËL</span></a>
+  <!-- HEADER -->
+  <header class="site-header">
 
-  <!-- BGM PLAYER -->
-  <div class="bgm-player">
-    <div class="bgm-info">
-      <span class="bgm-label">WHITE NOËL</span>
-      <span id="bgm-title">1 - Snowlight</span>
+    <a class="wordmark" href="#top">
+      WHITE <span>NOËL</span>
+    </a>
+
+    <!-- BGM PLAYER -->
+    <div class="bgm-player">
+
+      <div class="bgm-info">
+        <span class="bgm-label">WHITE NOËL</span>
+        <span id="bgm-title">1 - Snowlight</span>
+      </div>
+
+      <div class="bgm-controls">
+        <button id="bgm-prev" aria-label="이전 곡">|◀</button>
+        <button id="bgm-toggle" aria-label="재생">▶</button>
+        <button id="bgm-next" aria-label="다음 곡">▶|</button>
+      </div>
+
+      <div class="bgm-volume">
+        <span>VOL</span>
+        <input
+          id="bgm-volume"
+          type="range"
+          min="0"
+          max="1"
+          step="0.01"
+          value="0.4"
+          aria-label="음량 조절"
+        >
+      </div>
+
+      <audio id="bgm"></audio>
+
     </div>
 
-    <div class="bgm-controls">
-      <button id="bgm-prev" aria-label="이전 곡">|◀</button>
-      <button id="bgm-toggle" aria-label="재생">▶</button>
-      <button id="bgm-next" aria-label="다음 곡">▶|</button>
-    </div>
+    <nav aria-label="주요 메뉴">
+      <a href="#world">WORLD</a>
+      <a href="#characters">CHARACTERS</a>
+    </nav>
 
-    <div class="bgm-volume">
-      <span>VOL</span>
-      <input
-        id="bgm-volume"
-        type="range"
-        min="0"
-        max="1"
-        step="0.01"
-        value="0.4"
-        aria-label="음량 조절"
-      >
-    </div>
+  </header>
 
-    <audio id="bgm"></audio>
-  </div>
-
-  <nav aria-label="주요 메뉴">
-    <a href="#world">WORLD</a>
-    <a href="#characters">CHARACTERS</a>
-  </nav>
-</header>
 
   <main id="top">
+
+    <!-- MAIN HERO -->
     <section class="hero" aria-label="WHITE NOËL 메인">
+
       <div class="hero-art">
-        <img src="./images/white-noel-main.png" alt="눈 내리는 폐허의 도시 WHITE NOËL 메인 이미지">
+        <img
+          src="./images/white-noel-main.png"
+          alt="눈 내리는 폐허의 도시 WHITE NOËL 메인 이미지"
+        >
       </div>
+
       <div class="hero-caption">
-        <span class="eyebrow">A WINTER THAT NEVER ENDS</span>
-        <p>축복은 재앙이 되었고,<br>겨울은 영원해졌다.</p>
-        <a class="scroll-link" href="#world">SCROLL TO EXPLORE <span>↓</span></a>
+
+        <span class="eyebrow">
+          A WINTER THAT NEVER ENDS
+        </span>
+
+        <p>
+          축복은 재앙이 되었고,<br>
+          겨울은 영원해졌다.
+        </p>
+
+        <a class="scroll-link" href="#world">
+          SCROLL TO EXPLORE <span>↓</span>
+        </a>
+
       </div>
+
     </section>
 
-<section class="world section-shell" id="world">
-  <div class="section-kicker">01 / THE WORLD</div>
 
-  <div class="world-copy">
-    <h1>THE FOUR FACTIONS</h1>
-    <p>끝나지 않는 겨울, 네 개의 세력.</p>
-  </div>
+    <!-- WORLD -->
+    <section class="world section-shell" id="world">
 
-  <div class="world-map">
-    <img
-      src="./images/world-factions.png"
-      alt="WHITE NOËL 네 개의 세력과 중앙구역"
-    >
-  </div>
-</section>
+      <div class="section-kicker">
+        01 / THE WORLD
+      </div>
+
+      <div class="world-copy">
+
+        <h1>THE FOUR FACTIONS</h1>
+
+        <p>끝나지 않는 겨울, 네 개의 세력.</p>
+
+      </div>
+
+      <div class="world-map">
+
+        <img
+          src="./images/world-factions.png"
+          alt="WHITE NOËL 네 개의 세력과 중앙구역"
+        >
+
+      </div>
+
+    </section>
 
 
+    <!-- CHARACTERS -->
     <section class="characters section-shell" id="characters">
-      <div class="section-kicker">02 / CHARACTER FILES</div>
-      <div class="section-heading">
-        <h2>CHARACTERS</h2>
-        <p>기록된 인물들</p>
+
+      <div class="section-kicker">
+        02 / CHARACTER FILES
       </div>
-      <div id="character-list" class="character-list"></div>
+
+      <div class="section-heading">
+
+        <h2>CHARACTERS</h2>
+
+        <p>기록된 인물들</p>
+
+      </div>
+
+      <!-- CHARACTER LIST -->
+      <div
+        id="character-list"
+        class="character-list"
+        aria-label="캐릭터 목록"
+      ></div>
+
     </section>
+
   </main>
 
+
+  <!-- FOOTER -->
   <footer class="site-footer">
+
     <span>WHITE NOËL</span>
+
     <span>END OF ARCHIVE</span>
+
   </footer>
+
+
+  <!-- CHARACTER DATA -->
   <script src="./gallery.js"></script>
+
+
+  <!-- CHARACTER DISPLAY -->
   <script>
+
     const list = document.getElementById("character-list");
-    (window.CHARACTERS || []).forEach((character, index) => {
+
+    const characters = window.CHARACTERS || [];
+
+    characters.forEach((character, index) => {
+
+      // CHARACTER CARD
       const article = document.createElement("article");
+
       article.className = "character-card";
+
       article.id = "character-" + (index + 1);
 
+
+      // CHARACTER IMAGE
       const visual = document.createElement("div");
+
       visual.className = "character-visual";
+
+      visual.setAttribute("role", "button");
+
+      visual.setAttribute("tabindex", "0");
+
+      visual.setAttribute(
+        "aria-label",
+        character.name + " 캐릭터 선택"
+      );
+
+
       const image = document.createElement("img");
+
       image.src = character.image;
+
       image.alt = character.alt || character.name;
+
       image.loading = "lazy";
+
+
       visual.appendChild(image);
 
+
+      // CHARACTER INFORMATION
       const details = document.createElement("div");
+
       details.className = "character-details";
+
+
+      // FILE NUMBER
       const number = document.createElement("span");
+
       number.className = "character-number";
-      number.textContent = "FILE 0" + (index + 1);
+
+      number.textContent =
+        "FILE " + String(index + 1).padStart(2, "0");
+
+
+      // CHARACTER NAME
       const name = document.createElement("h3");
+
       name.textContent = character.name;
+
+
+      // DIVIDER
       const line = document.createElement("div");
+
       line.className = "detail-line";
+
+
+      // DESCRIPTION
       const description = document.createElement("p");
-      description.textContent = character.description || "캐릭터 소개를 추가할 수 있습니다.";
-      details.append(number, name, line, description);
 
-      visual.addEventListener("click", () => {
-  article.classList.toggle("is-open");
-});
+      description.textContent =
+        character.description ||
+        "캐릭터 소개를 추가할 수 있습니다.";
 
-article.append(visual, details);
-list.appendChild(article);
+
+      details.append(
+        number,
+        name,
+        line,
+        description
+      );
+
+
+      // CHARACTER SELECTION
+      function selectCharacter() {
+
+        document.querySelectorAll(".character-card")
+          .forEach(card => {
+
+            card.classList.remove("is-open");
+
+          });
+
+        article.classList.add("is-open");
+
+        article.scrollIntoView({
+          behavior: "smooth",
+          block: "nearest",
+          inline: "center"
+        });
+
+      }
+
+
+      visual.addEventListener("click", selectCharacter);
+
+      visual.addEventListener("keydown", event => {
+
+        if (
+          event.key === "Enter" ||
+          event.key === " "
+        ) {
+
+          event.preventDefault();
+
+          selectCharacter();
+
+        }
+
+      });
+
+
+      // ADD ELEMENTS
+      article.append(
+        visual,
+        details
+      );
+
+      list.appendChild(article);
+
     });
+
   </script>
-<script>
-const tracks = [
-  "1-Snowlight",
-  "2-White Reverie",
-  "3-Ivory Dream",
-  "4-Somewhere in White",
-  "5-Winter's Hush",
-  "6-Fading White",
-  "7-Melt Away",
-  "8-After the Snowfall",
-  "9-Softly, Nowhere"
-];
 
-const bgm = document.getElementById("bgm");
-const title = document.getElementById("bgm-title");
-const toggle = document.getElementById("bgm-toggle");
-const prev = document.getElementById("bgm-prev");
-const next = document.getElementById("bgm-next");
-const volume = document.getElementById("bgm-volume");
 
-let currentTrack = 0;
+  <!-- BGM PLAYER SCRIPT -->
+  <script>
 
-function loadTrack(index) {
-  currentTrack = (index + tracks.length) % tracks.length;
+    const tracks = [
+      "1-Snowlight",
+      "2-White Reverie",
+      "3-Ivory Dream",
+      "4-Somewhere in White",
+      "5-Winter's Hush",
+      "6-Fading White",
+      "7-Melt Away",
+      "8-After the Snowfall",
+      "9-Softly, Nowhere"
+    ];
 
-  bgm.src ="./audio/audio/" +
-    encodeURIComponent(tracks[currentTrack]) + ".mp3";
+    const bgm = document.getElementById("bgm");
 
-  title.textContent = tracks[currentTrack];
-}
+    const title = document.getElementById("bgm-title");
 
-async function playTrack() {
-  try {
-    await bgm.play();
-    toggle.textContent = "Ⅱ";
-    toggle.setAttribute("aria-label", "일시정지");
-  } catch (error) {
-    console.error("음악 재생 실패:", error);
-  }
-}
+    const toggle = document.getElementById("bgm-toggle");
 
-toggle.addEventListener("click", () => {
-  if (bgm.paused) {
-    playTrack();
-  } else {
-    bgm.pause();
-    toggle.textContent = "▶";
-    toggle.setAttribute("aria-label", "재생");
-  }
-});
+    const prev = document.getElementById("bgm-prev");
 
-prev.addEventListener("click", () => {
-  loadTrack(currentTrack - 1);
-  playTrack();
-});
+    const next = document.getElementById("bgm-next");
 
-next.addEventListener("click", () => {
-  loadTrack(currentTrack + 1);
-  playTrack();
-});
+    const volume = document.getElementById("bgm-volume");
 
-volume.addEventListener("input", () => {
-  bgm.volume = Number(volume.value);
-});
+    let currentTrack = 0;
 
-bgm.addEventListener("ended", () => {
-  loadTrack(currentTrack + 1);
-  playTrack();
-});
 
-bgm.volume = 0.4;
-loadTrack(0);
-</script>
-  
+    // LOAD TRACK
+    function loadTrack(index) {
+
+      currentTrack =
+        (index + tracks.length) % tracks.length;
+
+      bgm.src =
+        "./audio/audio/" +
+        encodeURIComponent(tracks[currentTrack]) +
+        ".mp3";
+
+      title.textContent = tracks[currentTrack];
+
+    }
+
+
+    // PLAY MUSIC
+    async function playTrack() {
+
+      try {
+
+        await bgm.play();
+
+        toggle.textContent = "Ⅱ";
+
+        toggle.setAttribute(
+          "aria-label",
+          "일시정지"
+        );
+
+      } catch (error) {
+
+        console.error("음악 재생 실패:", error);
+
+      }
+
+    }
+
+
+    // PLAY / PAUSE
+    toggle.addEventListener("click", () => {
+
+      if (bgm.paused) {
+
+        playTrack();
+
+      } else {
+
+        bgm.pause();
+
+        toggle.textContent = "▶";
+
+        toggle.setAttribute(
+          "aria-label",
+          "재생"
+        );
+
+      }
+
+    });
+
+
+    // PREVIOUS TRACK
+    prev.addEventListener("click", () => {
+
+      loadTrack(currentTrack - 1);
+
+      playTrack();
+
+    });
+
+
+    // NEXT TRACK
+    next.addEventListener("click", () => {
+
+      loadTrack(currentTrack + 1);
+
+      playTrack();
+
+    });
+
+
+    // VOLUME
+    volume.addEventListener("input", () => {
+
+      bgm.volume = Number(volume.value);
+
+    });
+
+
+    // AUTO NEXT
+    bgm.addEventListener("ended", () => {
+
+      loadTrack(currentTrack + 1);
+
+      playTrack();
+
+    });
+
+
+    // INITIALIZE
+    bgm.volume = 0.4;
+
+    loadTrack(0);
+
+  </script>
+
 </body>
-  
 </html>

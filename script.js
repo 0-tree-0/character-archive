@@ -3,7 +3,7 @@
 ======================================== */
 
 const mainPopup = document.getElementById("main-popup");
-const mainPopupClose = document.getElementById("main-popup-close");
+const mainPopupEnter = document.getElementById("main-popup-enter");
 const characterSection = document.getElementById("characters");
 
 function closeMainPopup() {
@@ -12,7 +12,6 @@ function closeMainPopup() {
   mainPopup.hidden = true;
   document.body.classList.remove("popup-open");
 
-  // 팝업을 닫으면 캐릭터 소개 영역으로 바로 이동합니다.
   if (characterSection) {
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     requestAnimationFrame(() => {
@@ -24,25 +23,10 @@ function closeMainPopup() {
   }
 }
 
-if (mainPopup && mainPopupClose) {
+if (mainPopup && mainPopupEnter) {
   document.body.classList.add("popup-open");
-  mainPopupClose.focus({ preventScroll: true });
-
-  mainPopupClose.addEventListener("click", closeMainPopup);
-
-  const popupBackdrop = mainPopup.querySelector("[data-popup-close]");
-  if (popupBackdrop) {
-    popupBackdrop.addEventListener("click", closeMainPopup);
-  }
-
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && !mainPopup.hidden) {
-      closeMainPopup();
-    }
-  });
+  mainPopupEnter.addEventListener("click", closeMainPopup);
 }
-
-
 
 /* ========================================
    WHITE NOËL - CHARACTER GALLERY
@@ -224,7 +208,7 @@ if (characterList) {
 
 
 /* ========================================
-   BGM PLAYER
+   BGM PLAYER — autoplay attempt + browser-policy fallback
 ======================================== */
 
 const audio = document.getElementById("bgm");
@@ -247,48 +231,68 @@ const tracks = [
 ];
 
 let currentTrack = 0;
+let autoplayStarted = false;
+let autoplayFallbackBound = false;
+
+function updateBgmButton(isPlaying) {
+  if (!bgmToggle) return;
+  bgmToggle.textContent = isPlaying ? "Ⅱ" : "▶";
+  bgmToggle.setAttribute("aria-label", isPlaying ? "일시정지" : "재생");
+}
 
 function loadTrack(index) {
-
   if (!audio) return;
 
   currentTrack = (index + tracks.length) % tracks.length;
-
   const trackName = tracks[currentTrack];
-
   audio.src = "./audio/audio/" + encodeURIComponent(trackName) + ".mp3";
 
   if (bgmTitle) {
     bgmTitle.textContent = trackName.replace(/^\d+-/, "");
   }
-
 }
 
 async function playTrack() {
-
-  if (!audio) return;
+  if (!audio) return false;
 
   try {
-
     await audio.play();
-
-    if (bgmToggle) {
-      bgmToggle.textContent = "Ⅱ";
-      bgmToggle.setAttribute("aria-label", "일시정지");
-    }
-
+    autoplayStarted = true;
+    updateBgmButton(true);
+    return true;
   } catch (error) {
+    updateBgmButton(false);
+    return false;
+  }
+}
 
-    console.error("BGM 재생 실패:", error);
+function bindAutoplayFallback() {
+  if (autoplayFallbackBound) return;
+  autoplayFallbackBound = true;
 
+  const startOnFirstGesture = async () => {
+    if (!audio || !audio.paused) {
+      removeFallbackListeners();
+      return;
+    }
+    const started = await playTrack();
+    if (started) removeFallbackListeners();
+  };
+
+  function removeFallbackListeners() {
+    document.removeEventListener("pointerdown", startOnFirstGesture, true);
+    document.removeEventListener("touchstart", startOnFirstGesture, true);
+    document.removeEventListener("keydown", startOnFirstGesture, true);
   }
 
+  document.addEventListener("pointerdown", startOnFirstGesture, true);
+  document.addEventListener("touchstart", startOnFirstGesture, true);
+  document.addEventListener("keydown", startOnFirstGesture, true);
 }
 
 if (audio) {
-
   audio.volume = bgmVolume ? Number(bgmVolume.value) : 0.4;
-
+  audio.preload = "auto";
   loadTrack(0);
 
   audio.addEventListener("ended", () => {
@@ -296,50 +300,41 @@ if (audio) {
     playTrack();
   });
 
+  // Attempt audible autoplay immediately, even while the main popup is visible.
+  // Browsers may block it until the visitor interacts with the page.
+  playTrack().then((started) => {
+    if (!started) bindAutoplayFallback();
+  });
 }
 
 if (bgmToggle && audio) {
-
   bgmToggle.addEventListener("click", () => {
-
     if (audio.paused) {
-
       playTrack();
-
     } else {
-
       audio.pause();
-      bgmToggle.textContent = "▶";
-      bgmToggle.setAttribute("aria-label", "재생");
-
+      updateBgmButton(false);
     }
-
   });
-
 }
 
 if (bgmPrev) {
-
   bgmPrev.addEventListener("click", () => {
     loadTrack(currentTrack - 1);
     playTrack();
   });
-
 }
 
 if (bgmNext) {
-
   bgmNext.addEventListener("click", () => {
     loadTrack(currentTrack + 1);
     playTrack();
   });
-
 }
 
 if (bgmVolume && audio) {
-
   bgmVolume.addEventListener("input", () => {
     audio.volume = Number(bgmVolume.value);
   });
-
 }
+

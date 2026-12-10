@@ -43,7 +43,7 @@ window.CHARACTERS = [
   },
   {
     name: "SNOW",
-    image: "./images/snow.png",
+    image: "./images/SONW-2.png",
     alt: "무소속",
     description: "SNOW — 트리톤 출신 인외. 약속을 지키는것..."
   },

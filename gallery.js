@@ -3,33 +3,33 @@
 window.CHARACTERS = [
   {
     name: "권이헌",
-    image: "./images/Kwon Lee-heon.png",
+    image: "./images/Kwon Lee-heon.jpg",
     alt: "레버리 소속 경찰.",
     description: "권이현 — 경찰.레버리의 수장.세력 운영 및 질서 유지 담당"
   },
 
   {
     name: "이로운",
-    image: "./images/Lee Ro-woon.png",
+    image: "./images/Lee Ro-woon.jpg",
     alt: "레버리 소속 의사.",
     description: "이로운 — 의사.레버리 소속.의료 지원 및 감염 연구 담당."
   },
   {
     name: "한유담",
-    image: "./images/Han Yu-dam.png",
+    image: "./images/Han Yu-dam.jpg",
     alt: "레버리 소속 백화점 직원",
     description: "한유담 — 백화점 직원.레버리 소속.물자 및 공동체 생활 관리 담당."
   },
 
   {
     name: "남도혁",
-    image: "./images/Nam Do-ha.png",
+    image: "./images/Nam Do-ha.jpg",
     alt: "레버리 소속 구조대원.",
     description: "남도혁 — 구조대원.레버리 소속.의료 지원 및 감염 연구 담당."
   },
   {
     name: "차도진",
-    image: "./images/Cha Do-jin.png",
+    image: "./images/Cha Do-jin.jpg",
     alt: "리그렛 소속 응급의학과 전문의.",
     description: "차도진 — 응급의학과 전문의. 리그렛 소속 상황 기록 담당."
   },
@@ -37,7 +37,7 @@ window.CHARACTERS = [
   
   {
     name: "주형진",
-    image: "./images/Ju Hyeong-jin.png",
+    image: "./images/Ju Hyeong-jin.jpg",
     alt: "리그렛 소속 변호사.",
     description: "주형진 — 변호사.리그렛 건강체크와 의료물품 관리."
   },

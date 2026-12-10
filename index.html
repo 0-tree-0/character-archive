@@ -14,7 +14,7 @@
 
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Sans+KR:wght@300;400;500;600&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./style.css?v=poster-cta-5">
 </head>
 
 <body>
@@ -76,12 +76,7 @@
     aria-modal="true"
     aria-label="WHITE NOËL 메인 이미지"
   >
-    <button
-      class="main-popup-backdrop"
-      type="button"
-      data-popup-close
-      aria-label="팝업 닫기"
-    ></button>
+    <div class="main-popup-backdrop" aria-hidden="true"></div>
 
     <div class="main-popup-frame">
       <img
@@ -89,12 +84,9 @@
         src="./images/white-noel-main.png"
         alt="눈 내리는 폐허의 도시와 WHITE NOËL 타이틀"
       >
-      <button
-        class="main-popup-close"
-        id="main-popup-close"
-        type="button"
-        aria-label="메인 팝업 닫기"
-      >×</button>
+      <button class="main-popup-enter" id="main-popup-enter" type="button" aria-label="기록된 인물들 보기">
+        기록된 인물들
+      </button>
     </div>
   </div>
 
@@ -161,7 +153,7 @@
   <script src="./gallery.js"></script>
 
   <!-- CHARACTER DISPLAY + BGM PLAYER -->
-  <script src="./script.js"></script>
+  <script src="./script.js?v=poster-cta-5"></script>
 
 </body>
 </html>

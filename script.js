@@ -1,3 +1,48 @@
+/* ========================================
+   WHITE NOËL - MAIN IMAGE POPUP
+======================================== */
+
+const mainPopup = document.getElementById("main-popup");
+const mainPopupClose = document.getElementById("main-popup-close");
+const characterSection = document.getElementById("characters");
+
+function closeMainPopup() {
+  if (!mainPopup || mainPopup.hidden) return;
+
+  mainPopup.hidden = true;
+  document.body.classList.remove("popup-open");
+
+  // 팝업을 닫으면 캐릭터 소개 영역으로 바로 이동합니다.
+  if (characterSection) {
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    requestAnimationFrame(() => {
+      characterSection.scrollIntoView({
+        behavior: reduceMotion ? "auto" : "smooth",
+        block: "start"
+      });
+    });
+  }
+}
+
+if (mainPopup && mainPopupClose) {
+  document.body.classList.add("popup-open");
+  mainPopupClose.focus({ preventScroll: true });
+
+  mainPopupClose.addEventListener("click", closeMainPopup);
+
+  const popupBackdrop = mainPopup.querySelector("[data-popup-close]");
+  if (popupBackdrop) {
+    popupBackdrop.addEventListener("click", closeMainPopup);
+  }
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !mainPopup.hidden) {
+      closeMainPopup();
+    }
+  });
+}
+
+
 
 /* ========================================
    WHITE NOËL - CHARACTER GALLERY

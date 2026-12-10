@@ -2,30 +2,56 @@
 // 소개 문구는 실제 설정에 맞게 자유롭게 수정하세요.
 window.CHARACTERS = [
   {
-    name: "SNOW",
-    image: "./images/snow.png",
-    alt: "흰 머리의 인물이 구름에 눈을 가린 채 지구를 들고 있는 모습",
-    description: "SNOW — 캐릭터 소개를 이곳에 입력하세요."
+    name: "권이헌",
+    image: "./images/Kwon Lee-heon.png",
+    alt: "레버리 소속 경찰.",
+    description: "권이현 — 경찰.레버리의 수장.세력 운영 및 질서 유지 담당"
   },
 
   {
-    name: "ANGEL",
-    image: "./images/angel.png",
-    alt: "녹빛의 천사.",
-    description: "ANGEL — 캐릭터 소개를 이곳에 입력하세요."
+    name: "이로운",
+    image: "./images/Lee Ro-woon.png",
+    alt: "레버리 소속 의사.",
+    description: "이로운 — 의사.레버리 소속.의료 지원 및 감염 연구 담당."
   },
   {
-    name: "INDIGO",
-    image: "./images/indigo.png",
-    alt: "남빛의 감염자",
-    description: "INDIGO — 캐릭터 소개를 이곳에 입력하세요."
+    name: "한유담",
+    image: "./images/Han Yu-dam.png",
+    alt: "레버리 소속 백화점 직원",
+    description: "한유담 — 백화점 직원.레버리 소속.물자 및 공동체 생활 관리 담당."
+  },
+
+  {
+    name: "남도혁",
+    image: "./images/Nam Do-ha.png",
+    alt: "레버리 소속 구조대원.",
+    description: "남도혁 — 구조대원.레버리 소속.의료 지원 및 감염 연구 담당."
+  },
+  {
+    name: "차도진",
+    image: "./images/Cha Do-jin.png",
+    alt: "리그렛 소속 응급의학과 전문의.",
+    description: "차도진 — 응급의학과 전문의. 리그렛 소속 상황 기록 담당."
   },
 
   
   {
-    name: "BLUE",
+    name: "주형진",
+    image: "./images/Ju Hyeong-jin.png",
+    alt: "리그렛 소속 변호사.",
+    description: "주형진 — 변호사.리그렛 건강체크와 의료물품 관리."
+  },
+  {
+    name: "SNOW",
+    image: "./images/snow.png",
+    alt: "무소속",
+    description: "SNOW — 트리톤 출신 인외. 약속을 지키는것..."
+  },
+  
+  {
+    name: "준태향",
     image: "./images/blue.png",
-    alt: "검은 머리의 생존자. 붉은 폐허를 배경으로 무전기를 들고 있는 모습",
-    description: "BLUE — 캐릭터 소개를 이곳에 입력하세요."
+    alt: "딜라이트 소속. 응급차 구급대원.",
+    description: "준태향 — 응급차 구급 대원. 딜라이트소속.병원 체계를 존속 및 생존."
   }
 ];

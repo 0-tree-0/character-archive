@@ -1536,3 +1536,91 @@ body {
   margin: 0 auto 8px;
 }
 
+
+
+/* POPUP CTA — centered at the bottom; keep the artwork's center logo unobstructed */
+#main-popup .main-popup-enter {
+  position: absolute;
+  top: auto;
+  right: auto;
+  bottom: clamp(22px, 4.2vw, 48px);
+  left: 50%;
+  z-index: 8;
+  transform: translateX(-50%);
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  width: clamp(190px, 26vw, 260px);
+  min-width: 0;
+  min-height: 56px;
+  padding: 0 24px;
+  overflow: visible;
+  clip-path: none;
+  border: 1px solid rgba(235, 244, 255, .88);
+  border-radius: 2px;
+  background: rgba(8, 20, 36, .72);
+  color: #F5F7FA;
+  box-shadow: 0 0 14px rgba(211, 231, 255, .16),
+              inset 0 0 14px rgba(211, 231, 255, .06);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  transform-origin: center;
+  transition: background .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+#main-popup .main-popup-enter::before {
+  content: "";
+  position: absolute;
+  inset: -8px 12px;
+  z-index: -1;
+  border: 1px solid rgba(223, 237, 255, .24);
+  border-radius: 50%;
+  transform: rotate(-4deg);
+  pointer-events: none;
+}
+#main-popup .main-popup-enter:hover {
+  transform: translateX(-50%);
+  border-color: rgba(255,255,255,.98);
+  background: rgba(18, 37, 60, .88);
+  box-shadow: 0 0 10px rgba(222, 239, 255, .36),
+              0 0 28px rgba(174, 207, 255, .2),
+              inset 0 0 16px rgba(211, 231, 255, .1);
+}
+#main-popup .main-popup-enter-label {
+  color: #F5F7FA;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: .16em;
+  line-height: 1;
+}
+#main-popup .main-popup-enter-arrow {
+  display: inline-block;
+  color: #F5F7FA;
+  font-family: Georgia, serif;
+  font-size: 27px;
+  font-weight: 300;
+  line-height: .7;
+  transform: translateY(-1px);
+}
+#main-popup .main-popup-enter:focus-visible {
+  outline: 2px solid rgba(245,247,250,.95);
+  outline-offset: 5px;
+}
+@media (max-width: 700px) {
+  #main-popup .main-popup-enter {
+    bottom: max(18px, env(safe-area-inset-bottom));
+    width: 174px;
+    min-height: 48px;
+    padding: 0 18px;
+    gap: 13px;
+  }
+  #main-popup .main-popup-enter-label {
+    font-size: 13px;
+    letter-spacing: .13em;
+  }
+  #main-popup .main-popup-enter-arrow {
+    font-size: 23px;
+  }
+}

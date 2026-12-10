@@ -1616,6 +1616,12 @@ canvas {
   box-sizing: border-box;
   overflow: hidden;
   text-align: center;
+
+  top: auto;
+  right: auto;
+  bottom: 3%;
+  left: 3%;
+  transform: none;
 }
 
 #main-popup .archive-tab-brand {

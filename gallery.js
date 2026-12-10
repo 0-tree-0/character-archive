@@ -5,71 +5,71 @@ window.CHARACTERS = [
     name: "권이헌",
     image: "./images/Kwon-Lee-heon.jpg",
     alt: "레버리 소속 경찰.",
-    description: "권이현 — 경찰.레버리의 수장.세력 운영 및 질서 유지 담당"
+    description: "권이현 — 경찰.\n레버리의 수장.\n세력 운영·질서 유지"
   },
 
   {
     name: "이로운",
     image: "./images/Lee-Ro-woon.jpg",
     alt: "레버리 소속 의사.",
-    description: "이로운 — 의사.레버리 소속.의료 지원 및 감염 연구 담당."
+    description: "이로운 — 의사.\n레버리 소속.\n의료 지원·감염 연구"
   },
   {
     name: "한유담",
     image: "./images/Han-Yu-dam.jpg",
     alt: "레버리 소속 백화점 직원",
-    description: "한유담 — 백화점 직원.레버리 소속.물자 및 공동체 생활 관리 담당."
+    description: "한유담 — 백화점 직원\n.레버리 소속.\n물자·공동체 생활 관리"
   },
 
   {
     name: "남도혁",
     image: "./images/Nam-Do-ha.jpg",
     alt: "레버리 소속 구조대원.",
-    description: "남도혁 — 구조대원.레버리 소속.의료 지원 및 감염 연구 담당."
+    description: "남도혁 — 구조대원.\n레버리 소속.\n의료 지원·감염 연구 담당."
   },
   {
     name: "차도진",
     image: "./images/Cha-Do-jin.jpg",
     alt: "리그렛 소속 응급의학과 전문의.",
-    description: "차도진 — 응급의학과 전문의. 리그렛 소속 상황 기록 담당."
+    description: "차도진 — 응급의학과 전문의.\n리그렛 소속.\n상황·기록 담당."
   },
  {
     name: "주형진",
     image: "./images/Ju-Hyeong-jin.jpg",
     alt: "리그렛 소속 변호사.",
-    description: "주형진 — 변호사.리그렛 소속 건강체크와 의료물품 관리."
+    description: "주형진 — 변호사.\n리그렛 소속.\n건강체크·의료물품 관리."
   },
   
   {
     name: "윤시우",
     image: "./images/Yoon-Si-woo.png",
     alt: "셀레스테 소속 아나운서.",
-    description: "윤시우 — 아나운서.셀레스테 소속 송출 리더.감염초기진행중."
+    description: "윤시우 — 아나운서.\n셀레스테 소속.\n송출 리더.감염초기진행중."
   },
     {
     name: "강태오",
     image: "./images/Kang-Tae-oh.png",
     alt: "셀레스테 소속 통신 엔지니어.",
-    description: "강태오 — 통신 엔지니어.셀레스테 소속 송신탑과 자가발전기 유지보수."
+    description: "강태오 — 통신 엔지니어.\n셀레스테 소속.\n송신탑·자가발전기 유지보수."
   },
     {
     name: "서이현",
     image: "./images/Seo-I-hyeon.png",
     alt: "셀레스테 소속 정찰/기록 담당.",
-    description: "서이현 — 정찰/기록 담당.셀레스테 소속 물자나 무전 사연 충당."
+    description: "서이현 — 정찰/기록 담당.\n셀레스테 소속.\n물자·무전사연 충당."
   },
    
   {
     name: "준태향",
     image: "./images/BLUE_3.png",
     alt: "딜라이트 소속. 응급차 구급대원.",
-    description: "준태향 — 응급차 구급 대원. 딜라이트소속.병원 체계를 존속 및 생존."
+    description: "준태향 — 응급차 구급 대원.\n딜라이트소속.\n병원 체계 존속·생존."
   },
   
   {
     name: "SNOW",
     image: "./images/SONW-2.png",
     alt: "무소속",
-    description: "SNOW — 트리톤 출신 인외. 약속을 지키는것..."
+    description: "SNOW — 트리톤 출신 인외.\n약속을 지키는것..."
   }
 ];

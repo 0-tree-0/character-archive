@@ -319,9 +319,10 @@ if (bgmVolume && audio) {
   });
    if (bgmOpen) {
   bgmOpen.addEventListener("click", () => {
-    const isCollapsed = document
-      .querySelector(".bgm-player")
-      .classList.toggle("is-collapsed");
+const player = document.querySelector(".bgm-player");
+if (!player) return;
+
+const isCollapsed = player.classList.toggle("is-collapsed");
 
     bgmOpen.setAttribute("aria-expanded", String(!isCollapsed));
     bgmOpen.setAttribute(

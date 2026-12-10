@@ -1,26 +1,15 @@
 
-/* ========================================
-   WHITE NOËL — CHARACTER ARCHIVE
-   Mobile First / Responsive Layout
-======================================== */
-
 * {
   box-sizing: border-box;
 }
 
 :root {
   color-scheme: dark;
-
   --ink: #edf2f7;
   --muted: #9baabd;
   --line: rgba(205, 222, 241, .18);
-
   --night: #081321;
   --blue: #14283d;
-  --paper: #edf3f8;
-  --paper-ink: #24394d;
-
-  --gold: #c7b58b;
 }
 
 html {
@@ -34,27 +23,13 @@ body {
   margin: 0;
   width: 100%;
   max-width: 100%;
-  min-height: 100vh;
-
   color: var(--ink);
-
   background:
-    radial-gradient(
-      ellipse at 50% 8%,
-      rgba(83, 116, 150, .24),
-      transparent 38rem
-    ),
-    linear-gradient(
-      180deg,
-      #07111d 0%,
-      #101f31 48%,
-      #091522 100%
-    );
-
-  font-family: "Noto Sans KR", serif;
+    radial-gradient(ellipse at 50% 8%, rgba(83, 116, 150, .24), transparent 38rem),
+    linear-gradient(180deg, #07111d 0%, #101f31 48%, #091522 100%);
+  font-family: serif;
   font-weight: 300;
   -webkit-font-smoothing: antialiased;
-
   overflow-x: clip;
 }
 
@@ -62,50 +37,26 @@ body::before {
   content: "";
   position: fixed;
   inset: 0;
-
   pointer-events: none;
   opacity: .24;
   z-index: 0;
-
-  background-image:
-    radial-gradient(#dcecff .7px, transparent .9px);
-
+  background-image: radial-gradient(#dcecff .7px, transparent .9px);
   background-size: 53px 61px;
-
-  mask-image:
-    linear-gradient(to bottom, black, transparent 75%);
-}
-
-button,
-input {
-  font: inherit;
-}
-
-button {
-  color: inherit;
-}
-
-img {
-  display: block;
-  max-width: 100%;
+  mask-image: linear-gradient(to bottom, black, transparent 75%);
 }
 
 .ambient {
   position: absolute;
   border-radius: 50%;
-
   filter: blur(90px);
   opacity: .12;
-
   pointer-events: none;
 }
 
 .ambient-one {
   width: 300px;
   height: 300px;
-
   background: #7aa5ce;
-
   top: 500px;
   left: -180px;
 }
@@ -113,9 +64,7 @@ img {
 .ambient-two {
   width: 340px;
   height: 340px;
-
   background: #355b80;
-
   top: 1450px;
   right: -220px;
 }
@@ -127,648 +76,20 @@ main,
   z-index: 1;
 }
 
-
-/* ========================================
-   HEADER
-======================================== */
-
 .site-header {
-  width: calc(100% - 32px);
-  max-width: 1120px;
-
+  width: min(100% - 42px, 1120px);
   margin: 0 auto;
-  padding: 20px 0;
-
-  display: flex;
-  flex-direction: column;
+  min-height: 72px;
+  display: grid;
+  grid-template-columns: auto minmax(300px, 1fr) auto;
   align-items: center;
-  gap: 18px;
-
+  gap: 24px;
   border-bottom: 1px solid var(--line);
 }
 
 .wordmark {
   color: #eaf1f8;
   text-decoration: none;
-
-  font: 500 20px "Cormorant Garamond", serif;
-  letter-spacing: .18em;
-}
-
-.wordmark span {
-  color: #b9c9d9;
-}
-
-.site-header nav {
-  display: flex;
-  justify-content: center;
-  gap: 24px;
-}
-
-.site-header nav a {
-  color: var(--muted);
-  text-decoration: none;
-
-  font-size: 10px;
-  letter-spacing: .16em;
-
-  transition: color .2s ease;
-}
-
-.site-header nav a:hover {
-  color: var(--ink);
-}
-
-
-/* ========================================
-   BGM PLAYER
-======================================== */
-
-.bgm-player {
-  width: 100%;
-  max-width: 330px;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-
-  gap: 12px;
-}
-
-.bgm-info {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-
-  min-width: 90px;
-}
-
-.bgm-label {
-  color: var(--muted);
-  font-size: 9px;
-  letter-spacing: .15em;
-}
-
-#bgm-title {
-  color: var(--ink);
-  font-size: 12px;
-}
-
-.bgm-controls {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.bgm-controls button {
-  width: 30px;
-  height: 30px;
-
-  border: 1px solid var(--line);
-  border-radius: 50%;
-
-  background: transparent;
-  color: var(--ink);
-
-  cursor: pointer;
-}
-
-.bgm-controls button:hover {
-  background: rgba(255, 255, 255, .08);
-}
-
-.bgm-volume {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-
-  color: var(--muted);
-  font-size: 9px;
-}
-
-.bgm-volume input {
-  width: 65px;
-  accent-color: #a9bfd4;
-}
-
-
-/* ========================================
-   COMMON SECTION
-======================================== */
-
-.section-shell {
-  width: calc(100% - 32px);
-  max-width: 1120px;
-
-  margin: 0 auto;
-}
-
-.characters {
-  padding-top: 54px;
-  padding-bottom: 90px;
-}
-
-.section-kicker {
-  color: var(--muted);
-
-  font: 400 10px "Cormorant Garamond", serif;
-  letter-spacing: .2em;
-}
-
-.section-heading {
-  margin: 8px 0 30px;
-}
-
-.section-heading h2 {
-  margin: 0;
-
-  font: 500 30px "Cormorant Garamond", serif;
-  letter-spacing: .12em;
-}
-
-.section-heading p {
-  margin: 5px 0 0;
-
-  color: var(--muted);
-  font-size: 12px;
-}
-
-
-/* ========================================
-   CHARACTER LAYOUT
-======================================== */
-
-.character-carousel {
-  width: 100%;
-  min-width: 0;
-}
-
-.character-layout {
-  width: 100%;
-  min-width: 0;
-
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-}
-
-/* Character information */
-
-.character-info-column {
-  width: 100%;
-  min-width: 0;
-}
-
-.character-paper {
-  width: 100%;
-  min-height: 150px;
-
-  padding: 22px 20px;
-
-  color: var(--paper-ink);
-  background: var(--paper);
-
-  border: 1px solid rgba(255, 255, 255, .5);
-  box-shadow: 0 8px 28px rgba(0, 0, 0, .12);
-}
-
-.paper-number {
-  display: block;
-
-  margin-bottom: 10px;
-
-  color: #71869a;
-
-  font: 400 9px "Cormorant Garamond", serif;
-  letter-spacing: .2em;
-}
-
-.character-paper h3 {
-  margin: 0;
-
-  font: 500 27px "Cormorant Garamond", serif;
-  letter-spacing: .04em;
-}
-
-.paper-divider {
-  width: 100%;
-  height: 1px;
-
-  margin: 12px 0;
-
-  background: rgba(36, 57, 77, .28);
-}
-
-.character-paper p {
-  margin: 0;
-
-  color: #52677b;
-
-  font-size: 12px;
-  line-height: 1.9;
-
-  white-space: pre-line;
-}
-
-
-/* ========================================
-   CHARACTER CAROUSEL
-======================================== */
-
-.character-carousel-column {
-  width: 100%;
-  min-width: 0;
-}
-
-.character-viewport {
-  position: relative;
-
-  width: 100%;
-  min-width: 0;
-
-  overflow: hidden;
-  padding: 12px 0;
-
-  border: 1px solid var(--line);
-  background: rgba(4, 13, 23, .28);
-}
-
-.character-track {
-  display: flex;
-  align-items: center;
-
-  width: max-content;
-
-  gap: 14px;
-
-  will-change: transform;
-  transition: transform .45s cubic-bezier(.22, .61, .36, 1);
-}
-
-.character-card {
-  flex: 0 0 82vw;
-  width: 82vw;
-  max-width: 360px;
-  min-width: 0;
-
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-
-  opacity: .48;
-  transition: opacity .35s ease;
-}
-
-.character-card.is-active {
-  opacity: 1;
-}
-
-/* Image button */
-
-.character-visual {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  width: 100%;
-  height: auto;
-  min-height: 0;
-
-  margin: 0;
-  padding: 0;
-
-  border: 1px solid rgba(205, 222, 241, .45);
-  border-radius: 0;
-
-  background: #0b1928;
-
-  overflow: hidden;
-  cursor: pointer;
-}
-
-.character-visual img {
-  display: block;
-
-  width: 100%;
-  height: auto;
-
-  max-height: 58svh;
-
-  object-fit: contain;
-  object-position: center;
-
-  background: #0b1928;
-}
-
-.character-name {
-  display: block;
-
-  width: 100%;
-
-  padding: 8px 0 5px;
-
-  color: var(--ink);
-
-  text-align: center;
-
-  font: 500 20px "Cormorant Garamond", serif;
-  letter-spacing: .08em;
-}
-
-
-/* ========================================
-   CAROUSEL CONTROLS
-======================================== */
-
-.carousel-controls {
-  width: 100%;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  gap: 24px;
-
-  padding: 14px 0 4px;
-}
-
-.carousel-arrow {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  width: 42px;
-  height: 42px;
-
-  border: 1px solid rgba(205, 222, 241, .35);
-  border-radius: 50%;
-
-  background: transparent;
-  color: var(--ink);
-
-  font: 300 25px "Cormorant Garamond", serif;
-
-  cursor: pointer;
-  transition: background .2s ease, border-color .2s ease;
-}
-
-.carousel-arrow:hover {
-  background: rgba(205, 222, 241, .1);
-  border-color: rgba(205, 222, 241, .7);
-}
-
-.carousel-current-name {
-  min-width: 90px;
-
-  color: var(--ink);
-
-  text-align: center;
-
   font: 500 17px "Cormorant Garamond", serif;
-  letter-spacing: .08em;
-}
-
-
-/* ========================================
-   WORLD SECTION
-======================================== */
-
-.world {
-  padding-top: 55px;
-  padding-bottom: 100px;
-
-  border-top: 1px solid var(--line);
-}
-
-.world-copy {
-  margin: 12px 0 28px;
-}
-
-.world-copy h1 {
-  margin: 0;
-
-  font: 500 30px "Cormorant Garamond", serif;
-  letter-spacing: .1em;
-}
-
-.world-copy p {
-  margin: 8px 0 0;
-
-  color: var(--muted);
-  font-size: 12px;
-}
-
-.world-map {
-  width: 100%;
-  overflow: hidden;
-
-  border: 1px solid var(--line);
-  background: rgba(0, 0, 0, .15);
-}
-
-.world-map img {
-  width: 100%;
-  height: auto;
-
-  object-fit: contain;
-}
-
-
-/* ========================================
-   FOOTER
-======================================== */
-
-.site-footer {
-  width: calc(100% - 32px);
-  max-width: 1120px;
-
-  margin: 0 auto;
-  padding: 22px 0;
-
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-
-  border-top: 1px solid var(--line);
-
-  color: var(--muted);
-
-  font: 400 10px "Cormorant Garamond", serif;
-  letter-spacing: .15em;
-}
-
-
-/* ========================================
-   DESKTOP
-======================================== */
-
-@media (min-width: 768px) {
-
-  .site-header {
-    min-height: 72px;
-    padding: 0;
-
-    display: grid;
-    grid-template-columns: auto minmax(300px, 1fr) auto;
-
-    gap: 24px;
-  }
-
-  .wordmark {
-    font-size: 17px;
-  }
-
-  .bgm-player {
-    justify-self: center;
-    flex-wrap: nowrap;
-  }
-
-  .site-header nav {
-    justify-content: flex-end;
-  }
-
-  .section-shell {
-    width: calc(100% - 64px);
-  }
-
-  .characters {
-    padding-top: 75px;
-    padding-bottom: 120px;
-  }
-
-  .section-heading {
-    margin-bottom: 38px;
-  }
-
-  .section-heading h2 {
-    font-size: 38px;
-  }
-
-  /* Information left / carousel right */
-
-  .character-layout {
-    display: grid;
-    grid-template-columns:
-      minmax(240px, .78fr)
-      minmax(0, 1.35fr);
-
-    align-items: center;
-    gap: 34px;
-  }
-
-  .character-paper {
-    min-height: 230px;
-    padding: 30px 26px;
-  }
-
-  .character-paper h3 {
-    font-size: 34px;
-  }
-
-  .character-paper p {
-    font-size: 13px;
-  }
-
-  .character-viewport {
-    padding: 18px 0;
-  }
-
-  .character-track {
-    gap: 22px;
-  }
-
-  .character-card {
-    flex-basis: min(34vw, 430px);
-    width: min(34vw, 430px);
-    max-width: 430px;
-  }
-
-  .character-visual img {
-    max-height: 72vh;
-  }
-
-  .character-name {
-    font-size: 23px;
-  }
-
-  .carousel-controls {
-    padding-top: 18px;
-  }
-
-  .world {
-    padding-top: 75px;
-    padding-bottom: 130px;
-  }
-
-  .world-copy h1 {
-    font-size: 38px;
-  }
-
-  .site-footer {
-    width: calc(100% - 64px);
-  }
-}
-
-
-/* ========================================
-   LARGE DESKTOP
-======================================== */
-
-@media (min-width: 1100px) {
-
-  .character-layout {
-    grid-template-columns:
-      minmax(280px, .8fr)
-      minmax(0, 1.4fr);
-
-    gap: 48px;
-  }
-
-  .character-card {
-    flex-basis: 430px;
-    width: 430px;
-  }
-
-  .character-visual img {
-    max-height: 680px;
-  }
-}
-
-
-/* ========================================
-   SMALL MOBILE
-======================================== */
-
-@media (max-width: 380px) {
-
-  .site-header {
-    width: calc(100% - 24px);
-  }
-
-  .section-shell {
-    width: calc(100% - 24px);
-  }
-
-  .character-paper {
-    padding: 18px 16px;
-  }
-
-  .character-card {
-    flex-basis: 84vw;
-    width: 84vw;
-  }
-
-  .character-visual img {
-    max-height: 55svh;
-  }
-
-  .carousel-controls {
-    gap: 18px;
-  }
-
-  .carousel-arrow {
-    width: 38px;
-    height: 38px;
-  }
+  letter-spacing: .18em;
 }

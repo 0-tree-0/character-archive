@@ -62,68 +62,48 @@
     </div>
 
     <nav aria-label="주요 메뉴">
-      <a href="#world">WORLD</a>
       <a href="#characters">CHARACTERS</a>
+      <a href="#world">WORLD</a>
     </nav>
 
   </header>
 
+  <!-- MAIN IMAGE POPUP -->
+  <div
+    class="main-popup"
+    id="main-popup"
+    role="dialog"
+    aria-modal="true"
+    aria-label="WHITE NOËL 메인 이미지"
+  >
+    <button
+      class="main-popup-backdrop"
+      type="button"
+      data-popup-close
+      aria-label="팝업 닫기"
+    ></button>
+
+    <div class="main-popup-frame">
+      <img
+        class="main-popup-image"
+        src="./images/white-noel-main.png"
+        alt="눈 내리는 폐허의 도시와 WHITE NOËL 타이틀"
+      >
+      <button
+        class="main-popup-close"
+        id="main-popup-close"
+        type="button"
+        aria-label="메인 팝업 닫기"
+      >×</button>
+    </div>
+  </div>
+
+
+
 
   <main id="top">
 
-    <!-- MAIN HERO -->
-    <section class="hero" aria-label="WHITE NOËL 메인">
-
-      <div class="hero-art">
-        <img
-          src="./images/white-noel-main.png"
-          alt="눈 내리는 폐허의 도시 WHITE NOËL 메인 이미지"
-        >
-      </div>
-
-      <div class="hero-caption">
-
-        <span class="eyebrow">
-          A WINTER THAT NEVER ENDS
-        </span>
-
-        <p>
-          축복은 재앙이 되었고,<br>
-          겨울은 영원해졌다.
-        </p>
-
-        <a class="scroll-link" href="#world">
-          SCROLL TO EXPLORE <span>↓</span>
-        </a>
-
-      </div>
-
-    </section>
-
-
-    <!-- WORLD -->
-    <section class="world section-shell" id="world">
-
-      <div class="section-kicker">
-        01 / THE WORLD
-      </div>
-
-      <div class="world-copy">
-        <h1>THE FOUR FACTIONS</h1>
-        <p>끝나지 않는 겨울, 네 개의 세력.</p>
-      </div>
-
-      <div class="world-map">
-        <img
-          src="./images/world-factions.png"
-          alt="WHITE NOËL 네 개의 세력과 중앙구역"
-        >
-      </div>
-
-    </section>
-
-
-    <!-- CHARACTERS -->
+    <!-- 02 / CHARACTER FILES: 팝업을 닫으면 가장 먼저 보이는 영역 -->
     <section class="characters section-shell" id="characters">
 
       <div class="section-kicker">
@@ -143,6 +123,27 @@
         class="character-list"
         aria-label="캐릭터 목록"
       ></div>
+
+    </section>
+
+    <!-- 03 / THE WORLD -->
+    <section class="world section-shell" id="world">
+
+      <div class="section-kicker">
+        03 / THE WORLD
+      </div>
+
+      <div class="world-copy">
+        <h1>THE FOUR FACTIONS</h1>
+        <p>끝나지 않는 겨울, 네 개의 세력.</p>
+      </div>
+
+      <div class="world-map">
+        <img
+          src="./images/world-factions.png"
+          alt="WHITE NOËL 네 개의 세력과 중앙구역"
+        >
+      </div>
 
     </section>
 

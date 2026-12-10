@@ -12,7 +12,7 @@ window.CHARACTERS = [
     name: "이로운",
     image: "./images/Lee-Ro-woon.jpg",
     alt: "레버리 소속 의사",
-    description: "이로운 — 의사.\n레버리 소속\n의료 지원·감염 연구"
+    description: "이로운 — 의사\n레버리 소속\n의료 지원·감염 연구"
   },
   {
     name: "한유담",

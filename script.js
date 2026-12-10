@@ -30,7 +30,7 @@ if (mainPopup && mainPopupEnter) {
 
 /* ========================================
    WHITE NOËL - CHARACTER GALLERY
-   Two-column archive with a distinct final-character presentation
+   Two-column archive with consistent presentation for every character
 ======================================== */
 
 const characters = Array.isArray(window.CHARACTERS)
@@ -157,8 +157,6 @@ if (characterList) {
 
     function selectCharacter(index) {
       currentIndex = (index + characters.length) % characters.length;
-      const isFinal = currentIndex === characters.length - 1;
-      characterList.classList.toggle("is-final", isFinal);
 
       cards.forEach((card, i) => {
         const active = i === currentIndex;
@@ -171,7 +169,6 @@ if (characterList) {
       currentName.textContent = character.name;
       renderDetails(character, currentIndex);
 
-      // 마지막 인물에서는 단독 이미지가 되도록 주변 카드를 감춤
       requestAnimationFrame(updatePosition);
     }
 

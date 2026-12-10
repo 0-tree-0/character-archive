@@ -197,6 +197,7 @@ const bgmToggle = document.getElementById("bgm-toggle");
 const bgmPrev = document.getElementById("bgm-prev");
 const bgmNext = document.getElementById("bgm-next");
 const bgmVolume = document.getElementById("bgm-volume");
+const bgmOpen = document.getElementById("bgm-open");
 
 const tracks = [
   "1-Snowlight",
@@ -316,5 +317,18 @@ if (bgmVolume && audio) {
   bgmVolume.addEventListener("input", () => {
     audio.volume = Number(bgmVolume.value);
   });
+   if (bgmOpen) {
+  bgmOpen.addEventListener("click", () => {
+    const isCollapsed = document
+      .querySelector(".bgm-player")
+      .classList.toggle("is-collapsed");
+
+    bgmOpen.setAttribute("aria-expanded", String(!isCollapsed));
+    bgmOpen.setAttribute(
+      "aria-label",
+      isCollapsed ? "음악 플레이어 열기" : "음악 플레이어 닫기"
+    );
+  });
+}
 }
 

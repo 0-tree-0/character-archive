@@ -76,7 +76,12 @@
     aria-modal="true"
     aria-label="WHITE NOËL 메인 이미지"
   >
-    <div class="main-popup-backdrop" aria-hidden="true"></div>
+    <button
+      class="main-popup-backdrop"
+      type="button"
+      data-popup-close
+      aria-label="팝업 닫기"
+    ></button>
 
     <div class="main-popup-frame">
       <img
@@ -84,13 +89,13 @@
         src="./images/white-noel-main.png"
         alt="눈 내리는 폐허의 도시와 WHITE NOËL 타이틀"
       >
+      <button
+        class="main-popup-close"
+        id="main-popup-close"
+        type="button"
+        aria-label="메인 팝업 닫기"
+      >×</button>
     </div>
-
-    <button class="main-popup-enter" id="main-popup-enter" type="button" aria-label="캐릭터 소개로 이동하고 메인 팝업 닫기">
-      <span class="main-popup-enter-index">02</span>
-      <span class="main-popup-enter-label">캐릭터 소개</span>
-      <span class="main-popup-enter-arrow" aria-hidden="true">→</span>
-    </button>
   </div>
 
 

@@ -18,7 +18,7 @@ window.CHARACTERS = [
     name: "한유담",
     image: "./images/Han-Yu-dam.jpg",
     alt: "레버리 소속 백화점 직원",
-    description: "한유담 — 백화점 직원\n.레버리 소속.\n물자·공동체 생활 관리"
+    description: "한유담 — 백화점 직원.\n레버리 소속.\n물자·공동체 생활 관리"
   },
 
   {

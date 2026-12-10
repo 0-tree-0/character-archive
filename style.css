@@ -93,3 +93,28 @@ main,
   font: 500 17px "Cormorant Garamond", serif;
   letter-spacing: .18em;
 }
+
+
+/* ========================================
+   MOBILE CHARACTER IMAGE SIZE
+   Original image ratio preserved; no cropping.
+======================================== */
+@media (max-width: 767px) {
+  .character-visual {
+    display: block;
+    width: min(70vw, 320px);
+    max-width: 100%;
+    height: auto;
+    margin-inline: auto;
+    padding: 0;
+  }
+
+  .character-visual img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 52svh;
+    object-fit: contain;
+    object-position: center;
+  }
+}

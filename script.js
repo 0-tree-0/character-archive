@@ -30,7 +30,7 @@ if (mainPopup && mainPopupEnter) {
 
 /* ========================================
    WHITE NOËL - CHARACTER GALLERY
-   Responsive Centered Carousel
+   Two-column archive with a distinct final-character presentation
 ======================================== */
 
 const characters = Array.isArray(window.CHARACTERS)
@@ -46,17 +46,28 @@ if (characterList) {
   if (characters.length === 0) {
     characterList.textContent = "등록된 캐릭터 데이터가 없습니다.";
   } else {
-    // 캐러셀 구조
+    // 좌측 기록 패널 + 우측 캐러셀을 하나의 레이아웃으로 구성
+    const layout = document.createElement("div");
+    layout.className = "character-layout";
+
+    const infoColumn = document.createElement("aside");
+    infoColumn.className = "character-info-column";
+
+    const detailsPanel = document.createElement("section");
+    detailsPanel.className = "character-paper";
+    detailsPanel.setAttribute("aria-live", "polite");
+    infoColumn.appendChild(detailsPanel);
+
+    const carouselColumn = document.createElement("div");
+    carouselColumn.className = "character-carousel-column";
+
     const viewport = document.createElement("div");
     viewport.className = "character-viewport";
 
     const track = document.createElement("div");
     track.className = "character-track";
-
     viewport.appendChild(track);
-    characterList.appendChild(viewport);
 
-    // 이동 컨트롤
     const controls = document.createElement("div");
     controls.className = "carousel-controls";
 
@@ -76,19 +87,12 @@ if (characterList) {
     nextButton.setAttribute("aria-label", "다음 캐릭터");
 
     controls.append(prevButton, currentName, nextButton);
-    characterList.appendChild(controls);
-
-    // 캐릭터 상세 정보 영역
-    const detailsPanel = document.createElement("section");
-    detailsPanel.className = "character-paper";
-    detailsPanel.hidden = true;
-    detailsPanel.setAttribute("aria-live", "polite");
-
-    characterList.appendChild(detailsPanel);
+    carouselColumn.append(viewport, controls);
+    layout.append(infoColumn, carouselColumn);
+    characterList.appendChild(layout);
 
     let currentIndex = 0;
 
-    // 카드 생성
     characters.forEach((character, index) => {
       const card = document.createElement("article");
       card.className = "character-card";
@@ -102,7 +106,6 @@ if (characterList) {
       image.src = character.image;
       image.alt = character.alt || character.name;
       image.loading = index < 3 ? "eager" : "lazy";
-
       image.addEventListener("error", () => {
         console.error("이미지를 불러오지 못했습니다:", character.image);
       });
@@ -111,21 +114,17 @@ if (characterList) {
       name.className = "character-name";
       name.textContent = character.name;
 
-      visual.append(image);
+      visual.appendChild(image);
       card.append(visual, name);
       track.appendChild(card);
 
-      visual.addEventListener("click", () => {
-        selectCharacter(index, true);
-      });
+      visual.addEventListener("click", () => selectCharacter(index));
     });
 
     const cards = Array.from(track.children);
 
-    // 캐러셀 위치 계산
     function updatePosition() {
       const activeCard = cards[currentIndex];
-
       if (!activeCard) return;
 
       const offset =
@@ -135,76 +134,60 @@ if (characterList) {
       track.style.transform = `translateX(${offset}px)`;
     }
 
-    // 캐릭터 선택
-    function selectCharacter(index, showDetails = true) {
-      currentIndex =
-        (index + characters.length) % characters.length;
+    function renderDetails(character, index) {
+      detailsPanel.innerHTML = "";
+
+      const number = document.createElement("span");
+      number.className = "paper-number";
+      number.textContent =
+        "ARCHIVE FILE / " + String(index + 1).padStart(2, "0");
+
+      const heading = document.createElement("h3");
+      heading.textContent = character.name;
+
+      const line = document.createElement("div");
+      line.className = "paper-divider";
+
+      const description = document.createElement("p");
+      description.textContent =
+        character.description || "캐릭터 소개를 추가할 수 있습니다.";
+
+      detailsPanel.append(number, heading, line, description);
+    }
+
+    function selectCharacter(index) {
+      currentIndex = (index + characters.length) % characters.length;
+      const isFinal = currentIndex === characters.length - 1;
+      characterList.classList.toggle("is-final", isFinal);
 
       cards.forEach((card, i) => {
         const active = i === currentIndex;
-
         card.classList.toggle("is-active", active);
-
         const button = card.querySelector(".character-visual");
         button.setAttribute("aria-pressed", String(active));
       });
 
       const character = characters[currentIndex];
-
       currentName.textContent = character.name;
+      renderDetails(character, currentIndex);
 
-      if (showDetails) {
-        detailsPanel.hidden = false;
-        detailsPanel.innerHTML = "";
-
-        const number = document.createElement("span");
-        number.className = "paper-number";
-        number.textContent =
-          "ARCHIVE FILE / " +
-          String(currentIndex + 1).padStart(2, "0");
-
-        const heading = document.createElement("h3");
-        heading.textContent = character.name;
-
-        const line = document.createElement("div");
-        line.className = "paper-divider";
-
-        const description = document.createElement("p");
-        description.textContent =
-          character.description ||
-          "캐릭터 소개를 추가할 수 있습니다.";
-
-        detailsPanel.append(number, heading, line, description);
-      }
-
+      // 마지막 인물에서는 단독 이미지가 되도록 주변 카드를 감춤
       requestAnimationFrame(updatePosition);
     }
 
-    // 좌우 이동
-    prevButton.addEventListener("click", () => {
-      selectCharacter(currentIndex - 1, true);
-    });
+    prevButton.addEventListener("click", () => selectCharacter(currentIndex - 1));
+    nextButton.addEventListener("click", () => selectCharacter(currentIndex + 1));
 
-    nextButton.addEventListener("click", () => {
-      selectCharacter(currentIndex + 1, true);
-    });
-
-    // 화면 크기 변경 대응
     let resizeFrame;
-
     window.addEventListener("resize", () => {
       cancelAnimationFrame(resizeFrame);
       resizeFrame = requestAnimationFrame(updatePosition);
     });
 
-    // 초기화: 첫 번째 캐릭터와 기록지를 함께 표시
-    selectCharacter(0, true);
-
-    // 이미지 로딩 이후 위치 재계산
+    selectCharacter(0);
     window.addEventListener("load", updatePosition);
   }
 }
-
 
 
 /* ========================================

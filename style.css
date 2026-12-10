@@ -1009,3 +1009,7 @@ main,
   }
 
 }
+/* BGM 초기 접힘 상태 */
+.bgm-player.is-collapsed {
+  display: none !important;
+}

@@ -265,20 +265,28 @@ main,
 }
 /* BGM 열기 버튼 */
 .bgm-open {
-  display: block;
-  margin: 0 auto 12px;
+  grid-column: 2;
+  grid-row: 1;
+
+  justify-self: end;
+  align-self: center;
+
+  display: grid;
+  place-items: center;
+
+  margin: 0;
   width: 38px;
   height: 38px;
+
   border: 1px solid var(--line);
   border-radius: 50%;
+
   background: transparent;
   color: var(--ink);
-  cursor: pointer;
-}
 
-/* 플레이어 접힘 상태 */
-.bgm-player.is-collapsed {
-  display: none;
+  cursor: pointer;
+  position: relative;
+  z-index: 5;
 }
 
 /* ==================================================

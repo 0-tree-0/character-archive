@@ -1424,230 +1424,65 @@ body {
   #main-popup .archive-tab-authors { font-size: 6.5px; }
 }
 
-/* WHITE NOËL — archive tab scales with the popup artwork (CSS-only adjustment) */
-#main-popup .main-popup-art {
-  /* The artwork remains the sizing reference for its attached tab. */
-  position: relative;
-  width: fit-content;
-  max-width: min(88vw, calc(100dvh - 130px), 900px);
-  max-height: calc(100dvh - 120px);
-}
 
-#main-popup .main-popup-enter {
-  top: 50%;
-  right: 2%;
-  bottom: auto;
-  left: auto;
-  width: 22%;
-  min-width: 0;
-  max-width: 218px;
-  min-height: 0;
-  height: auto;
-  aspect-ratio: 0.88 / 1;
-  padding: 5.5% 1.8% 4.5%;
-  gap: clamp(3px, 0.65vw, 7px);
-  transform: translateY(-50%);
-  box-sizing: border-box;
-}
-
-#main-popup .archive-tab-brand {
-  font-size: clamp(6px, 0.85vw, 10px);
-  letter-spacing: clamp(.06em, .16vw, .2em);
-}
-
-#main-popup .archive-tab-title {
-  font-size: clamp(10px, 1.65vw, 21px);
-  letter-spacing: clamp(.015em, .06vw, .09em);
-  white-space: nowrap;
-}
-
-#main-popup .archive-tab-authors {
-  font-size: clamp(5px, .72vw, 9px);
-  letter-spacing: -.045em;
-  white-space: nowrap;
-}
-
-@media (max-width: 700px) {
-  #main-popup .main-popup-art {
-    max-width: calc(100vw - 24px);
-    max-height: calc(100dvh - 112px);
-  }
-
-  #main-popup .main-popup-enter {
-    top: 50%;
-    right: 2%;
-    width: 22%;
-    max-width: none;
-    padding: 5% 1.5% 4%;
-    gap: clamp(2px, .7vw, 5px);
-    transform: translateY(-50%);
-  }
-
-  #main-popup .archive-tab-brand {
-    font-size: clamp(5px, 1.8vw, 8px);
-    letter-spacing: .08em;
-  }
-
-  #main-popup .archive-tab-title {
-    font-size: clamp(9px, 3.25vw, 16px);
-    letter-spacing: .015em;
-  }
-
-  #main-popup .archive-tab-authors {
-    font-size: clamp(4.5px, 1.45vw, 7px);
-    letter-spacing: -.06em;
-  }
-}
-
-@media (max-width: 360px) {
-  #main-popup .main-popup-enter {
-    width: 22%;
-    right: 2%;
-  }
-
-  #main-popup .archive-tab-title {
-    font-size: clamp(8px, 3.1vw, 11px);
-
-    
 /* ========================================
-   WHITE NOËL — MOBILE HORIZONTAL OVERFLOW FIX
+   CHARACTER CAROUSEL — INTRINSIC IMAGE SIZE & LEFT ALIGN
+   이미지 원본 비율에 맞춰 테두리 영역을 조정하고 이름을 왼쪽 정렬
 ======================================== */
 
-/* 화면 전체의 가로 넘침 방지 */
-html {
-  width: 100%;
+#character-list .character-card {
+  align-items: stretch;
+}
+
+#character-list .character-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  width: fit-content;
   max-width: 100%;
-  overflow-x: clip;
-}
-
-body {
-  width: 100%;
-  max-width: 100%;
-  overflow-x: clip;
-}
-
-/* 구형 브라우저 대응 */
-@supports not (overflow: clip) {
-  html,
-  body {
-    overflow-x: hidden;
-  }
-}
-
-/* 이미지가 화면 너비를 초과하지 않도록 제한 */
-img,
-video,
-svg,
-canvas {
-  max-width: 100%;
-}
-
-/* 모바일 레이아웃 보정 */
-@media (max-width: 620px) {
-
-  /* 헤더 너비 초과 방지 */
-  .site-header {
-    width: calc(100% - 24px);
-    max-width: 100%;
-    grid-template-columns: minmax(0, 1fr) auto;
-  }
-
-  .site-header nav {
-    min-width: 0;
-    max-width: 100%;
-    flex-wrap: wrap;
-    justify-content: flex-end;
-  }
-
-  /* 주요 콘텐츠 너비 제한 */
-  main,
-  .hero,
-  .section-shell,
-  .world,
-  .characters,
-  .site-footer {
-    min-width: 0;
-    max-width: 100%;
-  }
-
-  /* 메인 이미지 */
-  .hero-art,
-  .hero-art img {
-    max-width: 100%;
-  }
-
-  /* 세계관 지도 */
-  .world-map {
-    max-width: 100%;
-    min-width: 0;
-  }
-
-  /* 팝업 이미지 */
-  #main-popup .main-popup-art {
-    max-width: calc(100% - 16px);
-  }
-
-  #main-popup img.main-popup-image {
-    max-width: 100%;
-  }
-
-  /* 가로 캐러셀은 내부에서만 움직이도록 유지 */
-  .character-viewport {
-    width: 100%;
-    max-width: 100%;
-    overflow: hidden;
-  }
-
-  /* BGM 플레이어 */
-  .bgm-player {
-    width: 100%;
-    max-width: 100%;
-    min-width: 0;
-  }
-  
-/* 팝업 버튼 내부 텍스트 크기 보정 */
-#main-popup .main-popup-art {
-  container-type: inline-size;
-}
-
-#main-popup .main-popup-enter {
+  height: auto;
   min-width: 0;
-  max-width: 22%;
   box-sizing: border-box;
-  overflow: hidden;
-  text-align: center;
-
-  top: auto;
-  right: auto;
-  bottom: 3%;
-  left: 3%;
-  transform: none;
 }
 
-#main-popup .archive-tab-brand {
+#character-list .character-visual img {
+  display: block;
+  width: auto;
+  height: auto;
   max-width: 100%;
-  font-size: clamp(6px, 2cqi, 8px);
-  line-height: 1.2;
-  overflow-wrap: anywhere;
+  max-height: min(62svh, 620px);
+  aspect-ratio: auto;
+  object-fit: contain;
+  object-position: center;
 }
 
-#main-popup .archive-tab-title {
-  max-width: 100%;
-  font-size: clamp(9px, 4cqi, 16px);
-  line-height: 1.25;
-  white-space: normal;
-  word-break: keep-all;
+#character-list .character-name {
+  width: 100%;
+  box-sizing: border-box;
+  text-align: left;
+  padding-left: 8px;
 }
 
-#main-popup .archive-tab-authors {
-  max-width: 100%;
-  font-size: clamp(5px, 1.8cqi, 7px);
-  line-height: 1.3;
-  white-space: normal;
-  overflow-wrap: anywhere;
+#character-list .carousel-current-name {
+  text-align: left;
 }
 
+@media (max-width: 900px) {
+  #character-list .character-visual img {
+    max-height: min(60svh, 540px);
+  }
 }
 
+@media (max-width: 620px) {
+  #character-list .character-visual img {
+    max-height: min(56svh, 460px);
+    min-height: 0;
+  }
+}
+
+@media (max-width: 380px) {
+  #character-list .character-visual img {
+    max-height: min(52svh, 400px);
   }
 }

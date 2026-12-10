@@ -1,3 +1,5 @@
+
+
 * {
   box-sizing: border-box;
 }
@@ -1622,5 +1624,262 @@ body {
   }
   #main-popup .main-popup-enter-arrow {
     font-size: 23px;
+  }
+}
+
+
+/* =====================================================
+   WHITE NOËL — MOBILE RESPONSIVE OVERRIDES
+   기존 데스크톱 디자인은 유지하고 모바일 배치와 넘침만 보정
+===================================================== */
+
+html {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+  scroll-padding-top: 16px;
+}
+
+body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+main,
+.site-header,
+.site-footer,
+.section-shell,
+#character-list,
+.character-layout,
+.character-info-column,
+.character-carousel-column,
+.character-viewport {
+  min-width: 0;
+  max-width: 100%;
+}
+
+img,
+video,
+canvas,
+svg {
+  max-width: 100%;
+}
+
+/* 데스크톱: 기록 패널 왼쪽, 캐러셀 오른쪽 */
+@media (min-width: 701px) {
+  #character-list.character-carousel {
+    display: block;
+    width: 100%;
+    max-width: 1120px;
+    margin-inline: auto;
+  }
+
+  .character-layout {
+    display: grid;
+    grid-template-columns: minmax(250px, .82fr) minmax(0, 1.45fr);
+    align-items: center;
+    gap: clamp(24px, 4vw, 64px);
+    width: 100%;
+  }
+
+  .character-info-column {
+    grid-column: 1;
+    grid-row: 1;
+    width: 100%;
+  }
+
+  .character-carousel-column {
+    grid-column: 2;
+    grid-row: 1;
+    width: 100%;
+  }
+
+  .character-info-column .character-paper {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+  }
+}
+
+/* 태블릿 및 모바일: 가로 폭을 넘기는 요소 차단 */
+@media (max-width: 700px) {
+  .site-header {
+    width: calc(100% - 28px);
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px 12px;
+  }
+
+  .site-header nav {
+    min-width: 0;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+  }
+
+  .site-header .bgm-player {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .section-shell {
+    width: calc(100% - 28px);
+  }
+
+  .world-map,
+  .world-map img {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  #character-list.character-carousel {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  /* 모바일 순서: 설명 패널 → 이미지 캐러셀 */
+  .character-layout {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 18px;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .character-info-column {
+    order: 1;
+    display: block;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .character-info-column .character-paper {
+    width: 100%;
+    max-width: none;
+    min-height: 0;
+    margin: 0;
+    padding: 24px 20px;
+  }
+
+  .character-carousel-column {
+    order: 2;
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .character-carousel-column .character-viewport {
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 14px 0 18px;
+    overflow: hidden;
+  }
+
+  .character-track {
+    width: max-content;
+    max-width: none;
+    gap: 12px;
+  }
+
+  .character-card {
+    flex: 0 0 min(78vw, 320px);
+    width: min(78vw, 320px);
+    max-width: min(78vw, 320px);
+    min-width: 0;
+    padding: 9px;
+    transform: scale(.88);
+  }
+
+  .character-card.is-active {
+    transform: scale(1);
+  }
+
+  .character-visual {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .character-visual img {
+    width: 100%;
+    height: min(54svh, 440px);
+    min-height: 0;
+    max-height: 440px;
+    aspect-ratio: auto;
+    object-fit: contain;
+  }
+
+  .character-name {
+    padding: 13px 7px 10px;
+    font-size: 20px;
+  }
+
+  .character-carousel-column .carousel-controls {
+    margin: 0 auto 8px;
+  }
+
+  .carousel-arrow {
+    width: 42px;
+    height: 42px;
+  }
+
+  .main-popup {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  #main-popup .main-popup-art {
+    width: fit-content;
+    max-width: calc(100vw - 20px);
+    max-height: calc(100dvh - 100px);
+  }
+
+  #main-popup img.main-popup-image {
+    width: auto;
+    height: auto;
+    max-width: calc(100vw - 20px);
+    max-height: calc(100dvh - 100px);
+    object-fit: contain;
+  }
+
+  #main-popup .main-popup-enter {
+    bottom: max(14px, env(safe-area-inset-bottom));
+    width: 164px;
+    min-height: 46px;
+  }
+}
+
+@media (max-width: 380px) {
+  .site-header,
+  .section-shell {
+    width: calc(100% - 24px);
+  }
+
+  .character-info-column .character-paper {
+    padding: 21px 17px;
+  }
+
+  .character-card {
+    flex-basis: 82vw;
+    width: 82vw;
+    max-width: 82vw;
+  }
+
+  .character-visual img {
+    height: min(50svh, 380px);
+  }
+
+  #main-popup .main-popup-enter {
+    width: 150px;
+    min-height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }

@@ -6,12 +6,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#091321">
   <meta name="description" content="WHITE NOËL — Character Archive">
-
   <title>WHITE NOËL | Character Archive</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Sans+KR:wght@300;400;500;600&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="./style.css?v=mobile-popup-fit-20261210-2">
@@ -45,7 +43,6 @@
 
       <div class="bgm-volume">
         <span>VOL</span>
-
         <input
           id="bgm-volume"
           type="range"
@@ -68,37 +65,10 @@
 
   </header>
 
-  <!-- MAIN IMAGE POPUP -->
-  <div
-    class="main-popup"
-    id="main-popup"
-    role="dialog"
-    aria-modal="true"
-    aria-label="WHITE NOËL 메인 이미지"
-  >
-    <div class="main-popup-backdrop" aria-hidden="true"></div>
-
-    <div class="main-popup-frame">
-      <div class="main-popup-art">
-        <img
-          class="main-popup-image"
-          src="./images/white-noel-main.png"
-          alt="눈 내리는 폐허의 도시와 WHITE NOËL 타이틀"
-        >
-        <button class="main-popup-enter" id="main-popup-enter" type="button" aria-label="기록 보기">
-          <span class="main-popup-enter-label">기록 보기</span>
-          <span class="main-popup-enter-arrow" aria-hidden="true">›</span>
-        </button>
-      </div>
-    </div>
-  </div>
-
-
-
-
+  <!-- MAIN CONTENT -->
   <main id="top">
 
-    <!-- 02 / CHARACTER FILES: 팝업을 닫으면 가장 먼저 보이는 영역 -->
+    <!-- 02 / CHARACTER FILES -->
     <section class="characters section-shell" id="characters">
 
       <div class="section-kicker">
@@ -112,7 +82,6 @@
 
       <!-- CHARACTER LIST -->
       <!-- gallery.js 데이터를 script.js가 자동 출력 -->
-
       <div
         id="character-list"
         class="character-list"
@@ -144,13 +113,11 @@
 
   </main>
 
-
   <!-- FOOTER -->
   <footer class="site-footer">
     <span>WHITE NOËL</span>
     <span>END OF ARCHIVE</span>
   </footer>
-
 
   <!-- CHARACTER DATA -->
   <script src="./gallery.js"></script>

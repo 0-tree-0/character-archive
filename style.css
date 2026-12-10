@@ -1507,5 +1507,104 @@ body {
 
   #main-popup .archive-tab-title {
     font-size: clamp(8px, 3.1vw, 11px);
+
+    
+/* ========================================
+   WHITE NOËL — MOBILE HORIZONTAL OVERFLOW FIX
+======================================== */
+
+/* 화면 전체의 가로 넘침 방지 */
+html {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+/* 구형 브라우저 대응 */
+@supports not (overflow: clip) {
+  html,
+  body {
+    overflow-x: hidden;
+  }
+}
+
+/* 이미지가 화면 너비를 초과하지 않도록 제한 */
+img,
+video,
+svg,
+canvas {
+  max-width: 100%;
+}
+
+/* 모바일 레이아웃 보정 */
+@media (max-width: 620px) {
+
+  /* 헤더 너비 초과 방지 */
+  .site-header {
+    width: calc(100% - 24px);
+    max-width: 100%;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .site-header nav {
+    min-width: 0;
+    max-width: 100%;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  /* 주요 콘텐츠 너비 제한 */
+  main,
+  .hero,
+  .section-shell,
+  .world,
+  .characters,
+  .site-footer {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  /* 메인 이미지 */
+  .hero-art,
+  .hero-art img {
+    max-width: 100%;
+  }
+
+  /* 세계관 지도 */
+  .world-map {
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  /* 팝업 이미지 */
+  #main-popup .main-popup-art {
+    max-width: calc(100% - 16px);
+  }
+
+  #main-popup img.main-popup-image {
+    max-width: 100%;
+  }
+
+  /* 가로 캐러셀은 내부에서만 움직이도록 유지 */
+  .character-viewport {
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+  }
+
+  /* BGM 플레이어 */
+  .bgm-player {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+}
+
   }
 }

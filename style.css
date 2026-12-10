@@ -1423,3 +1423,89 @@ body {
   #main-popup .archive-tab-title { font-size: 14px; }
   #main-popup .archive-tab-authors { font-size: 6.5px; }
 }
+
+/* WHITE NOËL — archive tab scales with the popup artwork (CSS-only adjustment) */
+#main-popup .main-popup-art {
+  /* The artwork remains the sizing reference for its attached tab. */
+  position: relative;
+  width: fit-content;
+  max-width: min(88vw, calc(100dvh - 130px), 900px);
+  max-height: calc(100dvh - 120px);
+}
+
+#main-popup .main-popup-enter {
+  top: 50%;
+  right: 2%;
+  bottom: auto;
+  left: auto;
+  width: 22%;
+  min-width: 0;
+  max-width: 218px;
+  min-height: 0;
+  height: auto;
+  aspect-ratio: 0.88 / 1;
+  padding: 5.5% 1.8% 4.5%;
+  gap: clamp(3px, 0.65vw, 7px);
+  transform: translateY(-50%);
+  box-sizing: border-box;
+}
+
+#main-popup .archive-tab-brand {
+  font-size: clamp(6px, 0.85vw, 10px);
+  letter-spacing: clamp(.06em, .16vw, .2em);
+}
+
+#main-popup .archive-tab-title {
+  font-size: clamp(10px, 1.65vw, 21px);
+  letter-spacing: clamp(.015em, .06vw, .09em);
+  white-space: nowrap;
+}
+
+#main-popup .archive-tab-authors {
+  font-size: clamp(5px, .72vw, 9px);
+  letter-spacing: -.045em;
+  white-space: nowrap;
+}
+
+@media (max-width: 700px) {
+  #main-popup .main-popup-art {
+    max-width: calc(100vw - 24px);
+    max-height: calc(100dvh - 112px);
+  }
+
+  #main-popup .main-popup-enter {
+    top: 50%;
+    right: 2%;
+    width: 22%;
+    max-width: none;
+    padding: 5% 1.5% 4%;
+    gap: clamp(2px, .7vw, 5px);
+    transform: translateY(-50%);
+  }
+
+  #main-popup .archive-tab-brand {
+    font-size: clamp(5px, 1.8vw, 8px);
+    letter-spacing: .08em;
+  }
+
+  #main-popup .archive-tab-title {
+    font-size: clamp(9px, 3.25vw, 16px);
+    letter-spacing: .015em;
+  }
+
+  #main-popup .archive-tab-authors {
+    font-size: clamp(4.5px, 1.45vw, 7px);
+    letter-spacing: -.06em;
+  }
+}
+
+@media (max-width: 360px) {
+  #main-popup .main-popup-enter {
+    width: 22%;
+    right: 2%;
+  }
+
+  #main-popup .archive-tab-title {
+    font-size: clamp(8px, 3.1vw, 11px);
+  }
+}

@@ -1402,4 +1402,103 @@ svg {
   .character-paper {
     animation: none;
   }
+  
+/* =====================================
+   MAIN POPUP — TRUE VIEWPORT CENTER
+   Mobile priority
+===================================== */
+
+#main-popup.main-popup {
+  position: fixed !important;
+  inset: 0 !important;
+
+  display: grid !important;
+  place-items: center !important;
+
+  width: 100% !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+
+  padding:
+    env(safe-area-inset-top)
+    env(safe-area-inset-right)
+    env(safe-area-inset-bottom)
+    env(safe-area-inset-left) !important;
+
+  overflow: hidden !important;
+}
+
+/* 화면 전체 중앙 기준 */
+#main-popup .main-popup-frame {
+  position: relative !important;
+
+  display: grid !important;
+  place-items: center !important;
+
+  width: 100% !important;
+  height: 100% !important;
+
+  min-width: 0 !important;
+  min-height: 0 !important;
+
+  margin: 0 !important;
+  padding: 0 !important;
+
+  overflow: hidden !important;
+}
+
+/* 이미지와 버튼을 함께 묶는 본체 */
+#main-popup .main-popup-art {
+  position: relative !important;
+
+  display: block !important;
+
+  width: fit-content !important;
+  height: fit-content !important;
+
+  max-width: 100% !important;
+  max-height: 100% !important;
+
+  min-width: 0 !important;
+  min-height: 0 !important;
+
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* 원본 비율 유지, 가로·세로 중 작은 한계에 자동 맞춤 */
+#main-popup img.main-popup-image {
+  display: block !important;
+
+  width: auto !important;
+  height: auto !important;
+
+  max-width: 100% !important;
+  max-height: 100% !important;
+
+  object-fit: contain !important;
+  object-position: center !important;
+
+  margin: 0 !important;
+}
+
+/* 버튼은 이미지 내부 기준으로 배치 */
+#main-popup .main-popup-enter {
+  position: absolute !important;
+
+  left: 50% !important;
+  right: auto !important;
+  bottom: 4% !important;
+  top: auto !important;
+
+  transform: translateX(-50%) !important;
+}
+
+/* 모바일 브라우저 스크롤 방지 */
+html:has(#main-popup:not([hidden])),
+body:has(#main-popup:not([hidden])) {
+  overflow: hidden !important;
+  overscroll-behavior: none !important;
+}
+
 }

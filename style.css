@@ -263,7 +263,23 @@ main,
   width: 138px;
   accent-color: #b8c9da;
 }
+/* BGM 열기 버튼 */
+.bgm-open {
+  display: block;
+  margin: 0 auto 12px;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
 
+/* 플레이어 접힘 상태 */
+.bgm-player.is-collapsed {
+  display: none;
+}
 
 /* ==================================================
    06. NAVIGATION — 상단 메뉴

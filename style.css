@@ -1,13 +1,14 @@
 
-/* ========================================
-   WHITE NOËL — CHARACTER ARCHIVE
-   Mobile First / Responsive Layout
-======================================== */
+/* ==================================================
+   01. GLOBAL — 전체 공통 설정
+   ================================================== */
 
+/* 모든 요소의 크기 계산 기준 */
 * {
   box-sizing: border-box;
 }
 
+/* 전역 색상 변수 */
 :root {
   color-scheme: dark;
 
@@ -17,27 +18,27 @@
 
   --night: #081321;
   --blue: #14283d;
-  --paper: #edf3f8;
-  --paper-ink: #24394d;
 
-  --gold: #c7b58b;
+  --paper: #edf3f8;
+  --paper-ink: #17283a;
 }
 
+/* 페이지 기본 설정 */
 html {
-  scroll-behavior: smooth;
   width: 100%;
   max-width: 100%;
   overflow-x: clip;
+  scroll-behavior: smooth;
 }
 
+/* 본문 기본 설정 */
 body {
-  margin: 0;
   width: 100%;
   max-width: 100%;
   min-height: 100vh;
+  margin: 0;
 
   color: var(--ink);
-
   background:
     radial-gradient(
       ellipse at 50% 8%,
@@ -51,21 +52,22 @@ body {
       #091522 100%
     );
 
-  font-family: "Noto Sans KR", serif;
+  font-family: "Noto Sans KR", sans-serif;
   font-weight: 300;
-  -webkit-font-smoothing: antialiased;
 
+  -webkit-font-smoothing: antialiased;
   overflow-x: clip;
 }
 
+/* 배경의 작은 별점 효과 */
 body::before {
   content: "";
   position: fixed;
   inset: 0;
+  z-index: 0;
 
   pointer-events: none;
   opacity: .24;
-  z-index: 0;
 
   background-image:
     radial-gradient(#dcecff .7px, transparent .9px);
@@ -76,19 +78,10 @@ body::before {
     linear-gradient(to bottom, black, transparent 75%);
 }
 
-button,
-input {
-  font: inherit;
-}
 
-button {
-  color: inherit;
-}
-
-img {
-  display: block;
-  max-width: 100%;
-}
+/* ==================================================
+   02. BACKGROUND — 배경 장식
+   ================================================== */
 
 .ambient {
   position: absolute;
@@ -120,6 +113,11 @@ img {
   right: -220px;
 }
 
+
+/* ==================================================
+   03. LAYOUT — 주요 페이지 레이어
+   ================================================== */
+
 .site-header,
 main,
 .site-footer {
@@ -128,51 +126,163 @@ main,
 }
 
 
-/* ========================================
-   HEADER
-======================================== */
+/* ==================================================
+   04. HEADER — 상단 헤더
+   ================================================== */
 
 .site-header {
-  width: calc(100% - 32px);
-  max-width: 1120px;
+  width: min(100% - 42px, 1120px);
+  min-height: 190px;
 
   margin: 0 auto;
-  padding: 20px 0;
+  padding: 34px 0 24px;
 
-  display: flex;
-  flex-direction: column;
+  display: grid;
+
+  grid-template-columns: 1fr auto;
+  grid-template-rows: auto auto auto;
+
   align-items: center;
-  gap: 18px;
+  gap: 16px 30px;
 
   border-bottom: 1px solid var(--line);
 }
 
+/* 사이트 로고 */
 .wordmark {
+  grid-column: 1 / -1;
+  justify-self: center;
+
   color: #eaf1f8;
   text-decoration: none;
 
-  font: 500 20px "Cormorant Garamond", serif;
-  letter-spacing: .18em;
+  font: 500 34px "Cormorant Garamond", serif;
+  letter-spacing: .2em;
+
+  white-space: nowrap;
 }
 
-.wordmark span {
-  color: #b9c9d9;
+/* ==================================================
+   05. BGM — 음악 플레이어
+   ================================================== */
+
+.bgm-player {
+  width: min(100%, 540px);
+
+  grid-column: 1 / -1;
+  justify-self: center;
+
+  display: grid;
+
+  grid-template-columns: minmax(130px, 1fr) auto;
+
+  align-items: center;
+  gap: 12px 24px;
 }
+
+/* 곡 정보 */
+.bgm-info {
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+/* 플레이어 상단 라벨 */
+.bgm-label {
+  color: var(--muted);
+
+  font: 400 12px "Cormorant Garamond", serif;
+  letter-spacing: .2em;
+}
+
+/* 곡 제목 */
+#bgm-title {
+  color: var(--ink);
+
+  font-size: 19px;
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 재생 버튼 영역 */
+.bgm-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* 재생 버튼 공통 */
+.bgm-controls button {
+  width: 54px;
+  height: 54px;
+
+  padding: 0;
+
+  display: grid;
+  place-items: center;
+
+  border: 1px solid var(--line);
+  border-radius: 50%;
+
+  background: transparent;
+  color: var(--ink);
+
+  font-size: 20px;
+  line-height: 1;
+
+  cursor: pointer;
+}
+
+/* 버튼 클릭 효과 */
+.bgm-controls button:active,
+.carousel-arrow:active {
+  background: rgba(220, 235, 250, .12);
+}
+
+/* 음량 조절 영역 */
+.bgm-volume {
+  grid-column: 1 / -1;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  color: var(--muted);
+
+  font: 12px "Cormorant Garamond", serif;
+  letter-spacing: .12em;
+}
+
+/* 음량 슬라이더 */
+.bgm-volume input {
+  width: 138px;
+  accent-color: #b8c9da;
+}
+
+
+/* ==================================================
+   06. NAVIGATION — 상단 메뉴
+   ================================================== */
 
 .site-header nav {
+  grid-column: 1 / -1;
+
   display: flex;
   justify-content: center;
-  gap: 24px;
+  gap: 36px;
 }
 
 .site-header nav a {
   color: var(--muted);
   text-decoration: none;
 
-  font-size: 10px;
-  letter-spacing: .16em;
-
-  transition: color .2s ease;
+  font: 400 14px "Cormorant Garamond", serif;
+  letter-spacing: .2em;
 }
 
 .site-header nav a:hover {
@@ -180,595 +290,683 @@ main,
 }
 
 
-/* ========================================
-   BGM PLAYER
-======================================== */
-
-.bgm-player {
-  width: 100%;
-  max-width: 330px;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-
-  gap: 12px;
-}
-
-.bgm-info {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-
-  min-width: 90px;
-}
-
-.bgm-label {
-  color: var(--muted);
-  font-size: 9px;
-  letter-spacing: .15em;
-}
-
-#bgm-title {
-  color: var(--ink);
-  font-size: 12px;
-}
-
-.bgm-controls {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.bgm-controls button {
-  width: 30px;
-  height: 30px;
-
-  border: 1px solid var(--line);
-  border-radius: 50%;
-
-  background: transparent;
-  color: var(--ink);
-
-  cursor: pointer;
-}
-
-.bgm-controls button:hover {
-  background: rgba(255, 255, 255, .08);
-}
-
-.bgm-volume {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-
-  color: var(--muted);
-  font-size: 9px;
-}
-
-.bgm-volume input {
-  width: 65px;
-  accent-color: #a9bfd4;
-}
-
-
-/* ========================================
-   COMMON SECTION
-======================================== */
+/* ==================================================
+   07. COMMON SECTION — 공통 콘텐츠 영역
+   ================================================== */
 
 .section-shell {
-  width: calc(100% - 32px);
-  max-width: 1120px;
-
+  width: min(100% - 52px, 1120px);
   margin: 0 auto;
 }
 
+
+/* ==================================================
+   08. CHARACTERS — 캐릭터 섹션
+   ================================================== */
+
 .characters {
-  padding-top: 54px;
-  padding-bottom: 90px;
+  padding: 90px 0 110px;
 }
 
+/* 섹션 상단 작은 제목 */
 .section-kicker {
   color: var(--muted);
 
-  font: 400 10px "Cormorant Garamond", serif;
-  letter-spacing: .2em;
+  font: 400 13px "Cormorant Garamond", serif;
+  letter-spacing: .25em;
 }
 
+/* 섹션 제목 영역 */
 .section-heading {
-  margin: 8px 0 30px;
+  margin: 28px 0 62px;
 }
 
-.section-heading h2 {
+/* 섹션 메인 제목 */
+.section-heading h2,
+.world-copy h1 {
   margin: 0;
 
-  font: 500 30px "Cormorant Garamond", serif;
+  font: 500 clamp(38px, 6vw, 64px) "Cormorant Garamond", serif;
   letter-spacing: .12em;
 }
 
-.section-heading p {
-  margin: 5px 0 0;
+/* 섹션 설명 */
+.section-heading p,
+.world-copy p {
+  margin: 10px 0 0;
 
   color: var(--muted);
-  font-size: 12px;
+
+  font-size: 17px;
+  font-weight: 300;
 }
 
 
-/* ========================================
-   CHARACTER LAYOUT
-======================================== */
+/* ==================================================
+   09. CHARACTER INFO — 캐릭터 정보창
+   ================================================== */
 
-.character-carousel {
+/* 캐릭터 전체 목록 */
+.character-list {
   width: 100%;
-  min-width: 0;
 }
 
+/* 정보창 + 캐러셀 배치 */
 .character-layout {
-  width: 100%;
-  min-width: 0;
+  display: grid;
 
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
+  grid-template-columns:
+    minmax(280px, .82fr)
+    minmax(0, 1.18fr);
+
+  align-items: center;
+  gap: 38px;
 }
 
-/* Character information */
-
+/* 정보창 바깥 영역 */
 .character-info-column {
-  width: 100%;
   min-width: 0;
 }
 
+/* 정보창 종이 패널 */
 .character-paper {
-  width: 100%;
-  min-height: 150px;
+  min-height: 290px;
+  padding: 42px 38px;
 
-  padding: 22px 20px;
-
-  color: var(--paper-ink);
   background: var(--paper);
+  color: var(--paper-ink);
 
-  border: 1px solid rgba(255, 255, 255, .5);
-  box-shadow: 0 8px 28px rgba(0, 0, 0, .12);
+  box-shadow: 0 16px 45px rgba(0, 0, 0, .12);
 }
 
+/* 정보창 번호 */
 .paper-number {
   display: block;
 
-  margin-bottom: 10px;
+  color: #718196;
 
-  color: #71869a;
-
-  font: 400 9px "Cormorant Garamond", serif;
-  letter-spacing: .2em;
+  font: 500 13px "Cormorant Garamond", serif;
+  letter-spacing: .22em;
 }
 
+/* 캐릭터 이름 */
 .character-paper h3 {
-  margin: 0;
+  margin: 30px 0 20px;
 
-  font: 500 27px "Cormorant Garamond", serif;
-  letter-spacing: .04em;
+  font-size: clamp(30px, 4vw, 48px);
+  font-weight: 400;
+  letter-spacing: .08em;
 }
 
+/* 정보창 구분선 */
 .paper-divider {
-  width: 100%;
   height: 1px;
+  margin: 0 0 25px;
 
-  margin: 12px 0;
-
-  background: rgba(36, 57, 77, .28);
+  background: rgba(23, 40, 58, .3);
 }
 
+/* 캐릭터 상세 정보 */
 .character-paper p {
   margin: 0;
 
-  color: #52677b;
+  color: #526276;
 
-  font-size: 12px;
-  line-height: 1.9;
+  font-size: 17px;
+  line-height: 2.05;
+  font-weight: 300;
 
   white-space: pre-line;
 }
 
 
-/* ========================================
-   CHARACTER CAROUSEL
-======================================== */
+/* ==================================================
+   10. CHARACTER CAROUSEL — 이미지 캐러셀
+   ================================================== */
 
+/* 캐러셀 바깥 영역 */
 .character-carousel-column {
-  width: 100%;
   min-width: 0;
 }
 
+/* 이미지가 보이는 창 */
 .character-viewport {
-  position: relative;
-
   width: 100%;
-  min-width: 0;
 
+  position: relative;
   overflow: hidden;
-  padding: 12px 0;
 
-  border: 1px solid var(--line);
-  background: rgba(4, 13, 23, .28);
+  padding: 12px 0 8px;
 }
 
+/* 이미지 카드들이 이동하는 트랙 */
 .character-track {
   display: flex;
   align-items: center;
-
-  width: max-content;
-
-  gap: 14px;
+  gap: 26px;
 
   will-change: transform;
-  transition: transform .45s cubic-bezier(.22, .61, .36, 1);
+
+  transition:
+    transform .45s cubic-bezier(.2, .7, .2, 1);
 }
 
+/* 개별 캐릭터 카드 */
 .character-card {
-  flex: 0 0 82vw;
-  width: 82vw;
-  max-width: 360px;
+  flex: 0 0 min(78%, 440px);
   min-width: 0;
 
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+  text-align: center;
 
-  opacity: .48;
-  transition: opacity .35s ease;
+  opacity: .56;
+  transform: scale(.91);
+
+  transition:
+    opacity .35s,
+    transform .35s;
 }
 
+/* 현재 선택된 카드 */
 .character-card.is-active {
   opacity: 1;
+  transform: scale(1);
 }
 
-/* Image button */
-
+/* 이미지 버튼 */
 .character-visual {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: block;
 
   width: 100%;
-  height: auto;
-  min-height: 0;
-
-  margin: 0;
   padding: 0;
 
-  border: 1px solid rgba(205, 222, 241, .45);
-  border-radius: 0;
+  border: 1px solid rgba(205, 222, 241, .22);
 
-  background: #0b1928;
+  background: rgba(10, 23, 37, .3);
 
-  overflow: hidden;
   cursor: pointer;
+  overflow: hidden;
 }
 
+/* 캐릭터 이미지 */
 .character-visual img {
   display: block;
 
   width: 100%;
   height: auto;
+  max-height: 68vh;
 
-  max-height: 58svh;
+  margin: 0 auto;
 
   object-fit: contain;
   object-position: center;
-
-  background: #0b1928;
 }
 
+/* 이미지 아래 캐릭터 이름 */
 .character-name {
   display: block;
 
-  width: 100%;
+  margin-top: 15px;
 
-  padding: 8px 0 5px;
+  color: var(--muted);
 
+  font: 400 15px "Cormorant Garamond", serif;
+  letter-spacing: .2em;
+}
+
+/* 선택된 카드의 이름 */
+.character-card.is-active .character-name {
   color: var(--ink);
-
-  text-align: center;
-
-  font: 500 20px "Cormorant Garamond", serif;
-  letter-spacing: .08em;
 }
 
 
-/* ========================================
-   CAROUSEL CONTROLS
-======================================== */
+/* ==================================================
+   11. CAROUSEL CONTROLS — 캐러셀 조작 버튼
+   ================================================== */
 
 .carousel-controls {
-  width: 100%;
-
   display: flex;
   align-items: center;
   justify-content: center;
+  gap: 26px;
 
-  gap: 24px;
-
-  padding: 14px 0 4px;
+  margin-top: 18px;
 }
 
+/* 이전 / 다음 버튼 */
 .carousel-arrow {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  width: 38px;
+  height: 38px;
 
-  width: 42px;
-  height: 42px;
-
-  border: 1px solid rgba(205, 222, 241, .35);
+  border: 1px solid var(--line);
   border-radius: 50%;
 
   background: transparent;
   color: var(--ink);
 
-  font: 300 25px "Cormorant Garamond", serif;
+  font-size: 25px;
+  line-height: 1;
 
   cursor: pointer;
-  transition: background .2s ease, border-color .2s ease;
 }
 
-.carousel-arrow:hover {
-  background: rgba(205, 222, 241, .1);
-  border-color: rgba(205, 222, 241, .7);
-}
-
+/* 현재 캐릭터 이름 */
 .carousel-current-name {
-  min-width: 90px;
-
-  color: var(--ink);
+  min-width: 100px;
 
   text-align: center;
 
-  font: 500 17px "Cormorant Garamond", serif;
-  letter-spacing: .08em;
+  color: var(--muted);
+
+  font: 400 13px "Cormorant Garamond", serif;
+  letter-spacing: .18em;
 }
 
 
-/* ========================================
-   WORLD SECTION
-======================================== */
+/* ==================================================
+   12. WORLD — 세계관 섹션
+   ================================================== */
 
 .world {
-  padding-top: 55px;
-  padding-bottom: 100px;
+  padding: 75px 0 100px;
 
   border-top: 1px solid var(--line);
 }
 
+/* 세계관 제목 및 설명 */
 .world-copy {
-  margin: 12px 0 28px;
+  margin: 28px 0 42px;
 }
 
-.world-copy h1 {
-  margin: 0;
-
-  font: 500 30px "Cormorant Garamond", serif;
-  letter-spacing: .1em;
-}
-
-.world-copy p {
-  margin: 8px 0 0;
-
-  color: var(--muted);
-  font-size: 12px;
-}
-
+/* 세계관 지도 바깥 영역 */
 .world-map {
   width: 100%;
-  overflow: hidden;
+  padding: 12px;
 
   border: 1px solid var(--line);
-  background: rgba(0, 0, 0, .15);
+
+  background: rgba(10, 23, 37, .35);
 }
 
+/* 세계관 지도 이미지 */
 .world-map img {
+  display: block;
+
   width: 100%;
   height: auto;
-
-  object-fit: contain;
 }
 
 
-/* ========================================
-   FOOTER
-======================================== */
+/* ==================================================
+   13. FOOTER — 하단 푸터
+   ================================================== */
 
 .site-footer {
-  width: calc(100% - 32px);
-  max-width: 1120px;
+  width: min(100% - 52px, 1120px);
 
   margin: 0 auto;
-  padding: 22px 0;
+  padding: 28px 0 42px;
 
   display: flex;
   justify-content: space-between;
-  gap: 12px;
 
   border-top: 1px solid var(--line);
 
   color: var(--muted);
 
-  font: 400 10px "Cormorant Garamond", serif;
-  letter-spacing: .15em;
+  font: 400 12px "Cormorant Garamond", serif;
+  letter-spacing: .2em;
 }
 
 
-/* ========================================
-   DESKTOP
-======================================== */
+/* ==================================================
+   14. MOBILE — 모바일 화면 전용
+   화면 너비 767px 이하
+   ================================================== */
 
-@media (min-width: 768px) {
+@media (max-width: 767px) {
+
+  /* 모바일 기본 화면 */
+  html,
+  body {
+    min-height: 100%;
+    overflow-x: hidden;
+  }
+
+
+  /* ------------------------------
+     HEADER — 모바일 헤더
+     ------------------------------ */
 
   .site-header {
-    min-height: 72px;
-    padding: 0;
+    width: calc(100% - 32px);
+    min-height: 0;
 
-    display: grid;
-    grid-template-columns: auto minmax(300px, 1fr) auto;
+    padding: 17px 0 15px;
 
-    gap: 24px;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto auto;
+
+    gap: 9px 12px;
   }
 
   .wordmark {
-    font-size: 17px;
+    font-size: 23px;
+    letter-spacing: .19em;
   }
+
+
+  /* ------------------------------
+     BGM — 모바일 음악 플레이어
+     ------------------------------ */
 
   .bgm-player {
-    justify-self: center;
-    flex-wrap: nowrap;
+    width: min(100%, 390px);
+
+    grid-template-columns: minmax(0, 1fr) auto;
+
+    gap: 6px 10px;
   }
+
+  .bgm-label {
+    font-size: 9px;
+    letter-spacing: .18em;
+  }
+
+  #bgm-title {
+    font-size: 14px;
+  }
+
+  .bgm-controls {
+    gap: 7px;
+  }
+
+  .bgm-controls button {
+    width: 34px;
+    height: 34px;
+
+    font-size: 14px;
+  }
+
+  .bgm-volume {
+    gap: 7px;
+    font-size: 10px;
+  }
+
+  .bgm-volume input {
+    width: 94px;
+    height: 16px;
+  }
+
+
+  /* ------------------------------
+     NAVIGATION — 모바일 메뉴
+     ------------------------------ */
 
   .site-header nav {
-    justify-content: flex-end;
+    gap: 24px;
+    margin-top: 1px;
   }
+
+  .site-header nav a {
+    font-size: 11px;
+    letter-spacing: .17em;
+  }
+
+
+  /* ------------------------------
+     SECTION — 모바일 공통 폭
+     ------------------------------ */
 
   .section-shell {
-    width: calc(100% - 64px);
+    width: calc(100% - 32px);
   }
 
+
+  /* ------------------------------
+     CHARACTERS — 모바일 캐릭터 섹션
+     ------------------------------ */
+
   .characters {
-    padding-top: 75px;
-    padding-bottom: 120px;
+    padding: 32px 0 48px;
+  }
+
+  .section-kicker {
+    font-size: 10px;
+    letter-spacing: .2em;
   }
 
   .section-heading {
-    margin-bottom: 38px;
+    margin: 12px 0 18px;
   }
 
   .section-heading h2 {
-    font-size: 38px;
-  }
-
-  /* Information left / carousel right */
-
-  .character-layout {
-    display: grid;
-    grid-template-columns:
-      minmax(240px, .78fr)
-      minmax(0, 1.35fr);
-
-    align-items: center;
-    gap: 34px;
-  }
-
-  .character-paper {
-    min-height: 230px;
-    padding: 30px 26px;
-  }
-
-  .character-paper h3 {
     font-size: 34px;
+    letter-spacing: .1em;
   }
 
-  .character-paper p {
+  .section-heading p {
+    margin-top: 2px;
     font-size: 13px;
   }
 
+
+  /* ------------------------------
+     CHARACTER INFO — 모바일 정보창
+     ------------------------------ */
+
+  .character-layout {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+
+    gap: 10px;
+  }
+
+  .character-info-column {
+    width: 100%;
+  }
+
+  .character-paper {
+    min-height: 0;
+    height: auto;
+
+    padding: 10px 14px 11px;
+
+    display: grid;
+
+    grid-template-columns: auto 1fr;
+    grid-template-rows: auto auto;
+
+    column-gap: 10px;
+    align-items: center;
+  }
+
+  .paper-number {
+    grid-column: 1 / -1;
+
+    font-size: 8px;
+    letter-spacing: .18em;
+  }
+
+  .character-paper h3 {
+    margin: 4px 0 0;
+
+    font-size: 19px;
+    line-height: 1.25;
+    letter-spacing: .04em;
+  }
+
+  .paper-divider {
+    width: 1px;
+    height: 24px;
+
+    margin: 0;
+
+    justify-self: center;
+  }
+
+  .character-paper p {
+    grid-column: 2;
+    grid-row: 2;
+
+    max-height: 46px;
+    overflow: hidden;
+
+    font-size: 10px;
+    line-height: 1.5;
+
+    white-space: pre-line;
+  }
+
+
+  /* ------------------------------
+     CAROUSEL — 모바일 이미지 캐러셀
+     ------------------------------ */
+
+  .character-carousel-column {
+    width: 100%;
+  }
+
   .character-viewport {
-    padding: 18px 0;
+    padding: 0;
+    overflow: hidden;
   }
 
   .character-track {
-    gap: 22px;
+    gap: 12px;
   }
 
   .character-card {
-    flex-basis: min(34vw, 430px);
-    width: min(34vw, 430px);
-    max-width: 430px;
+    flex-basis: 78%;
+    transform: scale(.94);
+  }
+
+  .character-visual {
+    width: 100%;
+    padding: 0;
+
+    background: rgba(10, 23, 37, .25);
   }
 
   .character-visual img {
-    max-height: 72vh;
+    width: 100%;
+    height: auto;
+    max-height: 38svh;
+
+    object-fit: contain;
   }
 
   .character-name {
-    font-size: 23px;
+    margin-top: 5px;
+
+    font-size: 10px;
+    letter-spacing: .15em;
   }
+
+
+  /* ------------------------------
+     CAROUSEL CONTROLS — 모바일 조작부
+     ------------------------------ */
 
   .carousel-controls {
-    padding-top: 18px;
+    gap: 16px;
+    margin-top: 6px;
   }
 
+  .carousel-arrow {
+    width: 28px;
+    height: 28px;
+
+    font-size: 19px;
+  }
+
+  .carousel-current-name {
+    min-width: 76px;
+    font-size: 10px;
+  }
+
+
+  /* ------------------------------
+     WORLD — 모바일 세계관 섹션
+     ------------------------------ */
+
   .world {
-    padding-top: 75px;
-    padding-bottom: 130px;
+    padding: 42px 0 55px;
+  }
+
+  .world-copy {
+    margin: 14px 0 22px;
   }
 
   .world-copy h1 {
-    font-size: 38px;
+    font-size: 29px;
   }
+
+  .world-copy p {
+    font-size: 13px;
+  }
+
+  .world-map {
+    padding: 6px;
+  }
+
+
+  /* ------------------------------
+     FOOTER — 모바일 푸터
+     ------------------------------ */
 
   .site-footer {
-    width: calc(100% - 64px);
+    width: calc(100% - 32px);
+
+    padding: 18px 0 26px;
+
+    font-size: 10px;
   }
+
 }
 
 
-/* ========================================
-   LARGE DESKTOP
-======================================== */
-
-@media (min-width: 1100px) {
-
-  .character-layout {
-    grid-template-columns:
-      minmax(280px, .8fr)
-      minmax(0, 1.4fr);
-
-    gap: 48px;
-  }
-
-  .character-card {
-    flex-basis: 430px;
-    width: 430px;
-  }
-
-  .character-visual img {
-    max-height: 680px;
-  }
-}
-
-
-/* ========================================
-   SMALL MOBILE
-======================================== */
+/* ==================================================
+   15. SMALL MOBILE — 작은 화면 보정
+   화면 너비 380px 이하
+   ================================================== */
 
 @media (max-width: 380px) {
 
+  /* 헤더 폭 */
   .site-header {
     width: calc(100% - 24px);
   }
 
-  .section-shell {
+  /* 콘텐츠 폭 */
+  .section-shell,
+  .site-footer {
     width: calc(100% - 24px);
   }
 
+  /* 로고 */
+  .wordmark {
+    font-size: 20px;
+  }
+
+  /* BGM 버튼 */
+  .bgm-controls button {
+    width: 31px;
+    height: 31px;
+  }
+
+  /* 캐릭터 정보창 */
   .character-paper {
-    padding: 18px 16px;
+    padding: 8px 10px;
   }
 
-  .character-card {
-    flex-basis: 84vw;
-    width: 84vw;
+  .character-paper p {
+    font-size: 9px;
   }
 
+  /* 캐릭터 이미지 */
   .character-visual img {
-    max-height: 55svh;
+    max-height: 35svh;
   }
 
-  .carousel-controls {
-    gap: 18px;
-  }
-
-  .carousel-arrow {
-    width: 38px;
-    height: 38px;
-  }
 }

@@ -1237,77 +1237,189 @@ body {
 }
 
 
-/* POPUP CTA — anchored to the lower-right corner of the poster */
+/* POPUP CTA — attached to the image's lower-right corner */
 #main-popup .main-popup-frame {
-  position: relative;
-  flex: 0 1 auto;
-  width: min(88vw, calc(100dvh - 130px), 900px);
-  height: auto;
-  display: block;
-  margin: auto;
   pointer-events: none;
 }
-
+#main-popup .main-popup-art {
+  position: relative;
+  display: inline-block;
+  flex: 0 1 auto;
+  width: fit-content;
+  max-width: min(88vw, calc(100dvh - 130px), 900px);
+  max-height: calc(100dvh - 120px);
+  pointer-events: auto;
+}
 #main-popup img.main-popup-image {
   display: block;
-  width: 100%;
+  width: auto;
   height: auto;
   max-width: 100%;
   max-height: calc(100dvh - 120px);
   object-fit: contain;
   margin: 0;
 }
-
 #main-popup .main-popup-enter {
   position: absolute;
-  right: 16px;
-  bottom: 16px;
+  right: clamp(10px, 2vw, 22px);
+  bottom: clamp(10px, 2vw, 22px);
+  left: auto;
   z-index: 5;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 164px;
-  min-height: 48px;
-  padding: 0 22px;
+  gap: 12px;
+  min-width: 180px;
+  min-height: 52px;
+  padding: 0 20px;
   border: 1px solid rgba(255,255,255,.96);
   border-radius: 2px;
-  background: #fff;
+  background: #FFFFFF;
   color: #0D1826;
-  box-shadow: 0 5px 22px rgba(0,0,0,.38);
+  box-shadow: 0 5px 22px rgba(0,0,0,.32);
   font-family: inherit;
-  font-size: 14px;
-  font-weight: 600;
-  letter-spacing: .08em;
-  white-space: nowrap;
   cursor: pointer;
+  opacity: 1;
+  visibility: visible;
   pointer-events: auto;
-  transition: background .2s ease, color .2s ease, transform .2s ease;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  transition: background .2s ease, transform .2s ease;
 }
-
 #main-popup .main-popup-enter:hover {
-  background: #eaf0f6;
-  color: #0D1826;
+  background: #EAF0F6;
   transform: translateY(-2px);
 }
-
-#main-popup .main-popup-enter:focus-visible {
-  outline: 2px solid #fff;
-  outline-offset: 4px;
+#main-popup .main-popup-enter-index,
+#main-popup .main-popup-enter-arrow {
+  color: #0D1826;
 }
-
+#main-popup .main-popup-enter-label {
+  color: #0D1826;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: .06em;
+}
 @media (max-width: 700px) {
-  #main-popup .main-popup-frame {
-    width: min(calc(100vw - 24px), calc(100dvh - 112px));
+  #main-popup .main-popup-art {
+    max-width: calc(100vw - 24px);
+    max-height: calc(100dvh - 112px);
   }
   #main-popup img.main-popup-image {
+    max-width: calc(100vw - 24px);
     max-height: calc(100dvh - 112px);
   }
   #main-popup .main-popup-enter {
     right: 10px;
     bottom: 10px;
-    min-width: 142px;
-    min-height: 44px;
-    padding: 0 16px;
-    font-size: 12px;
+    min-width: 156px;
+    min-height: 46px;
+    padding: 0 14px;
+    gap: 9px;
   }
+  #main-popup .main-popup-enter-label { font-size: 13px; }
+}
+
+
+/* WHITE NOËL — survivor archive diary clasp */
+#main-popup .main-popup-enter {
+  position: absolute;
+  top: 50%;
+  right: clamp(8px, 1.8vw, 20px);
+  bottom: auto;
+  left: auto;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: clamp(158px, 22vw, 218px);
+  min-width: 0;
+  min-height: 0;
+  padding: 20px 13px 16px;
+  overflow: visible;
+  border: 1px solid rgba(255,255,255,.92);
+  border-radius: 3px 3px 8px 3px;
+  background: #F0EEE7;
+  color: #0D1826;
+  box-shadow: 0 8px 24px rgba(0,0,0,.42), inset 0 0 0 3px rgba(13,24,38,.055);
+  clip-path: polygon(0 2%, 7% 0, 93% 1%, 100% 7%, 99% 93%, 93% 100%, 4% 98%, 0 91%);
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform-origin: center;
+  transition: filter .2s ease, box-shadow .2s ease;
+}
+#main-popup .main-popup-enter::before {
+  content: "";
+  position: absolute;
+  top: 7px;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: #87909A;
+  box-shadow: inset 0 1px 2px rgba(0,0,0,.38), 0 1px 0 rgba(255,255,255,.8);
+}
+#main-popup .main-popup-enter:hover {
+  background: #F7F5EF;
+  filter: brightness(1.035);
+  box-shadow: 0 11px 28px rgba(0,0,0,.48), inset 0 0 0 3px rgba(13,24,38,.07);
+  transform: translateY(-50%);
+}
+#main-popup .archive-tab-brand {
+  display: block;
+  color: #657181;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .2em;
+  line-height: 1.2;
+}
+#main-popup .archive-tab-title {
+  display: block;
+  color: #0D1826;
+  font-family: inherit;
+  font-size: clamp(17px, 1.8vw, 21px);
+  font-weight: 600;
+  letter-spacing: .09em;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+#main-popup .archive-tab-authors {
+  display: block;
+  max-width: 100%;
+  color: #687483;
+  font-size: 9px;
+  font-weight: 400;
+  letter-spacing: -.025em;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+#main-popup .archive-tab-fastener { display: none; }
+#main-popup .main-popup-enter:focus-visible {
+  outline: 2px solid #F0EEE7;
+  outline-offset: 4px;
+}
+@media (max-width: 700px) {
+  #main-popup .main-popup-enter {
+    top: 50%;
+    right: 7px;
+    bottom: auto;
+    width: 142px;
+    padding: 18px 8px 13px;
+    gap: 6px;
+    transform: translateY(-50%);
+  }
+  #main-popup .main-popup-enter:hover { transform: translateY(-50%); }
+  #main-popup .archive-tab-brand { font-size: 8px; }
+  #main-popup .archive-tab-title { font-size: 16px; letter-spacing: .045em; }
+  #main-popup .archive-tab-authors { font-size: 7px; letter-spacing: -.045em; }
+}
+@media (max-width: 360px) {
+  #main-popup .main-popup-enter { width: 126px; right: 5px; }
+  #main-popup .archive-tab-title { font-size: 14px; }
+  #main-popup .archive-tab-authors { font-size: 6.5px; }
 }

@@ -149,6 +149,7 @@ if (characterList) {
       line.className = "paper-divider";
 
       const description = document.createElement("p");
+      description.className = "character-comment";
       description.textContent =
         character.description || "캐릭터 소개를 추가할 수 있습니다.";
 
@@ -409,6 +410,7 @@ if (bgmRepeatButton && audio) bgmRepeatButton.addEventListener("click", () => {
   bgmRepeatButton.setAttribute("aria-pressed", String(audio.loop));
   bgmRepeatButton.setAttribute("aria-label", "반복 " + (audio.loop ? "켜짐" : "꺼짐"));
 });
+
 
 
 

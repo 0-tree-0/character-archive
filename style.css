@@ -1085,3 +1085,7 @@ body { background:#07111D; color:#EDF2F7; }
   .character-paper p { display:block; max-height:46px; overflow:hidden; margin:0; font-size:10px; line-height:1.5; }
 }
 
+/* Keep the image based music launcher large and clickable on every viewport. */
+.site-header nav .bgm-open { width:76px !important; height:76px !important; flex:0 0 76px !important; background-image:url("./images/bgm-crystal-button.jpg") !important; background-position:center !important; background-size:cover !important; border:0 !important; border-radius:22% !important; color:transparent !important; }
+@media (max-width:767px) { .site-header nav .bgm-open { width:66px !important; height:66px !important; flex:0 0 66px !important; } }
+

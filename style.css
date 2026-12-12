@@ -1095,3 +1095,7 @@ body { background:#07111D; color:#EDF2F7; }
 .bgm-play-label { font:500 9px/1.2 "Noto Sans KR",sans-serif; letter-spacing:.04em; }
 @media (max-width:767px) { .bgm-player:not(.is-collapsed) #bgm-toggle { width:68px !important; height:68px !important; flex-basis:68px !important; } }
 
+/* Keep the fixed BGM controls above the main content hit layer. */
+.site-header { z-index:40 !important; }
+.site-header nav .bgm-open { z-index:80 !important; pointer-events:auto !important; }
+

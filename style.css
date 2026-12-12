@@ -1013,3 +1013,44 @@ main,
 .bgm-player.is-collapsed {
   display: none !important;
 }
+
+/* WHITE NOËL scroll-first mobile redesign */
+.main-popup { display:none !important; }
+body { background:#07111D; color:#EDF2F7; }
+:root { --night:#081321; --blue:#14283D; --ice:#A9C1D8; --muted-blue:#91A8BF; --frost:#8DA6BF; --ivory:#EDF2F7; --gray:#9BAABD; }
+.scroll-hero { position:relative; min-height:92svh; display:grid; place-items:center; overflow:hidden; background:#081321 url("./images/white-noel-main.png") center/cover no-repeat; }
+.scroll-hero-shade { position:absolute; inset:0; background:linear-gradient(180deg,rgba(7,17,29,.58),rgba(7,17,29,.08) 40%,#07111d 100%); }
+.scroll-hero-copy { position:relative; z-index:1; padding:28px; text-align:center; text-shadow:0 2px 20px #07111d; }
+.hero-kicker { color:#91A8BF; letter-spacing:.2em; font-size:9px; }
+.scroll-hero h1 { margin:18px 0; font:400 clamp(48px,12vw,100px)/1 "Cormorant Garamond",serif; letter-spacing:.08em; }
+.scroll-hero h1 span { color:#A9C1D8; }
+.hero-quote { font:400 19px/1.8 "Cormorant Garamond",serif; letter-spacing:.08em; }
+.hero-down { display:inline-flex; gap:14px; align-items:center; margin-top:25px; padding:12px 20px; border:1px solid #91A8BF; border-radius:30px; color:#EDF2F7; font-size:12px; }
+.hero-down span { font-size:18px; }
+.bgm-open { position:fixed !important; z-index:30; right:16px; bottom:16px; width:76px; height:76px; border:0 !important; border-radius:22%; padding:0; overflow:hidden; background:url("./images/bgm-crystal-button.jpg") center/cover no-repeat !important; color:transparent !important; box-shadow:0 0 18px #91a8bf99; }
+.bgm-open::after { content:""; }
+@media(max-width:600px) { .scroll-hero { min-height:88svh; background-position:55% center; } .scroll-hero-copy { padding:20px; } .bgm-open { width:66px;height:66px; } }
+
+/* Expanded BGM playlist panel */
+.bgm-player.is-collapsed { display:none !important; }
+.bgm-player:not(.is-collapsed) { position:fixed !important; z-index:60; inset:12px !important; width:auto !important; height:auto !important; max-height:calc(100dvh - 24px); overflow:auto; display:flex; flex-direction:column; justify-content:flex-start; gap:14px; padding:68px 28px 30px !important; border:1px solid rgba(169,193,216,.65); border-radius:28px; background:radial-gradient(ellipse at 50% 45%,#14283d,#081321 80%); box-shadow:0 0 0 100vmax rgba(3,10,18,.84), inset 0 0 45px rgba(145,168,191,.1); }
+.bgm-player:not(.is-collapsed)::before { content:"B G M   P L A Y L I S T"; margin-bottom:10px; color:#edf2f7; text-align:center; font:500 16px "Cormorant Garamond",serif; letter-spacing:.17em; }
+.bgm-track-list { width:100%; max-width:540px; margin:12px auto 0; padding:0; list-style:none; }
+.bgm-track-list li { border-bottom:1px solid rgba(169,193,216,.16); }
+.bgm-track-list button { width:100%; min-height:52px; padding:10px 14px; border:0; border-radius:8px; background:transparent; color:#edf2f7; text-align:left; font:500 20px "Cormorant Garamond",serif; letter-spacing:.06em; cursor:pointer; }
+.bgm-track-list button:hover { background:rgba(145,168,191,.18); }
+
+.bgm-close { position:fixed; z-index:62; top:24px; right:26px; width:44px; height:44px; border:0; background:transparent; color:#edf2f7; font:300 36px/1 "Noto Sans KR",sans-serif; cursor:pointer; }
+
+.collab-credit { padding:56px 20px 70px; text-align:center; background:#091522; border-top:1px solid rgba(169,193,216,.18); }
+.collab-credit p { color:#91A8BF; font-size:9px; letter-spacing:.2em; }
+.collab-credit h2 { color:#EDF2F7; font:500 clamp(22px,5vw,34px) "Cormorant Garamond",serif; letter-spacing:.08em; }
+.collab-credit i { color:#8DA6BF; font-size:14px; font-style:normal; }
+
+.bgm-progress { width:min(100%,560px); margin:4px auto; }
+.bgm-progress input { width:100%; accent-color:#A9C1D8; }
+.bgm-progress div { display:flex; justify-content:space-between; color:#c2d2e2; font:16px "Cormorant Garamond",serif; }
+.bgm-player:not(.is-collapsed) .bgm-controls button[aria-pressed="true"] { color:#fff; text-shadow:0 0 14px #9ec7ef; }
+.bgm-player:not(.is-collapsed) .bgm-info #bgm-title { font:500 30px "Cormorant Garamond",serif; }
+
+

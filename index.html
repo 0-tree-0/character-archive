@@ -28,6 +28,7 @@
     </a>
 
          <div class="bgm-player is-collapsed">
+      <button class="bgm-close" id="bgm-close" type="button" aria-label="플레이어 닫기">×</button>
 
 
       <div class="bgm-info">
@@ -35,11 +36,15 @@
         <span id="bgm-title">Snowlight</span>
       </div>
 
+      <div class="bgm-progress"><input id="bgm-progress" type="range" min="0" max="100" value="0" aria-label="재생 위치"><div><span id="bgm-current-time">0:00</span><span id="bgm-duration">--:--</span></div></div>
       <div class="bgm-controls">
+        <button id="bgm-shuffle" aria-label="셔플 끄기" aria-pressed="false">⤨</button>
         <button id="bgm-prev" aria-label="이전 곡">◀</button>
         <button id="bgm-toggle" aria-label="재생">▶</button>
         <button id="bgm-next" aria-label="다음 곡">▶|</button>
+        <button id="bgm-repeat" aria-label="반복 끄기" aria-pressed="false">⟳</button>
       </div>
+      <ol class="bgm-track-list" id="bgm-track-list" aria-label="BGM 곡 목록"></ol>
 
       <div class="bgm-volume">
         <span>VOL</span>
@@ -78,9 +83,18 @@
   </header>
 
   <!-- MAIN CONTENT -->
-  <main id="top">
+  <main>
 
-    <!-- 02 / CHARACTER FILES -->
+    <section class="scroll-hero" id="top">
+  <div class="scroll-hero-shade"></div>
+  <div class="scroll-hero-copy">
+    <p class="hero-kicker">A POST-APOCALYPTIC CHARACTER ARCHIVE</p>
+    <h1>WHITE <span>NOËL</span></h1>
+    <p class="hero-quote">축복은 재앙이 되었고,<br>겨울은 영원해졌다.</p>
+    <a class="hero-down" href="#characters">기록 열람하기 <span>↓</span></a>
+  </div>
+</section>
+<!-- 02 / CHARACTER FILES -->
     <section class="characters section-shell" id="characters">
 
       <div class="section-kicker">
@@ -123,6 +137,10 @@
 
     </section>
 
+<section class="collab-credit" aria-label="참여 작가">
+  <p>A COLLABORATIVE STORY BY</p>
+  <h2>리루아 <i>✧</i> 쿠양 <i>✧</i> .tree <i>✧</i> .새벽</h2>
+</section>
   </main>
 
   <!-- FOOTER -->
@@ -139,3 +157,9 @@
 
 </body>
 </html>
+
+
+
+
+
+

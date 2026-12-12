@@ -277,14 +277,12 @@ if (audio) {
   loadTrack(0);
 
   audio.addEventListener("ended", () => {
-    loadTrack(currentTrack + 1);
+    if (playlistShuffle && tracks.length > 1) {
+      let nextTrack = currentTrack;
+      while (nextTrack === currentTrack) nextTrack = Math.floor(Math.random() * tracks.length);
+      loadTrack(nextTrack);
+    } else loadTrack(currentTrack + 1);
     playTrack();
-  });
-
-  // Attempt audible autoplay immediately, even while the main popup is visible.
-  // Browsers may block it until the visitor interacts with the page.
-  playTrack().then((started) => {
-    if (!started) bindAutoplayFallback();
   });
 }
 
@@ -308,7 +306,11 @@ if (bgmPrev) {
 
 if (bgmNext) {
   bgmNext.addEventListener("click", () => {
-    loadTrack(currentTrack + 1);
+    if (playlistShuffle && tracks.length > 1) {
+      let nextTrack = currentTrack;
+      while (nextTrack === currentTrack) nextTrack = Math.floor(Math.random() * tracks.length);
+      loadTrack(nextTrack);
+    } else loadTrack(currentTrack + 1);
     playTrack();
   });
 }
@@ -332,4 +334,75 @@ const isCollapsed = player.classList.toggle("is-collapsed");
   });
 }
 }
+
+
+// Build a selectable playlist for the expanded player.
+const bgmTrackList = document.getElementById("bgm-track-list");
+if (bgmTrackList && typeof tracks !== "undefined") {
+  tracks.forEach((trackName, trackIndex) => {
+    const item = document.createElement("li");
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = trackName.replace(/^\d+-/, "");
+    button.addEventListener("click", () => {
+      loadTrack(trackIndex);
+      playTrack();
+    });
+    item.appendChild(button);
+    bgmTrackList.appendChild(item);
+  });
+}
+
+// Playlist close and keyboard dismissal.
+const bgmClose = document.getElementById("bgm-close");
+if (bgmClose) bgmClose.addEventListener("click", () => {
+  const player = document.querySelector(".bgm-player");
+  if (player) player.classList.add("is-collapsed");
+  const launcher = document.getElementById("bgm-open");
+  if (launcher) { launcher.setAttribute("aria-expanded", "false"); launcher.focus(); }
+});
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") {
+    const player = document.querySelector(".bgm-player");
+    if (player && !player.classList.contains("is-collapsed")) {
+      player.classList.add("is-collapsed");
+      const launcher = document.getElementById("bgm-open");
+      if (launcher) launcher.setAttribute("aria-expanded", "false");
+    }
+  }
+});
+
+// Playlist progress, shuffle and repeat.
+const bgmProgress = document.getElementById("bgm-progress");
+const bgmNow = document.getElementById("bgm-current-time");
+const bgmDuration = document.getElementById("bgm-duration");
+const bgmShuffleButton = document.getElementById("bgm-shuffle");
+const bgmRepeatButton = document.getElementById("bgm-repeat");
+let playlistShuffle = false;
+if (bgmProgress && audio) {
+  const formatTime = value => Number.isFinite(value) ? Math.floor(value / 60) + ":" + String(Math.floor(value % 60)).padStart(2, "0") : "--:--";
+  audio.addEventListener("loadedmetadata", () => { bgmDuration.textContent = formatTime(audio.duration); });
+  audio.addEventListener("timeupdate", () => {
+    if (audio.duration > 0) {
+      bgmProgress.value = String(audio.currentTime / audio.duration * 100);
+      bgmNow.textContent = formatTime(audio.currentTime);
+      bgmDuration.textContent = formatTime(audio.duration);
+    }
+  });
+  bgmProgress.addEventListener("input", () => {
+    if (audio.duration > 0) audio.currentTime = audio.duration * Number(bgmProgress.value) / 100;
+  });
+}
+if (bgmShuffleButton) bgmShuffleButton.addEventListener("click", () => {
+  playlistShuffle = !playlistShuffle;
+  bgmShuffleButton.setAttribute("aria-pressed", String(playlistShuffle));
+  bgmShuffleButton.setAttribute("aria-label", "셔플 " + (playlistShuffle ? "켜짐" : "꺼짐"));
+});
+if (bgmRepeatButton && audio) bgmRepeatButton.addEventListener("click", () => {
+  audio.loop = !audio.loop;
+  bgmRepeatButton.setAttribute("aria-pressed", String(audio.loop));
+  bgmRepeatButton.setAttribute("aria-label", "반복 " + (audio.loop ? "켜짐" : "꺼짐"));
+});
+
+
 

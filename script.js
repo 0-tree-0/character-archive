@@ -166,7 +166,13 @@ if (characterList) {
       });
 
       const character = characters[currentIndex];
-      currentName.textContent = character.name;
+      const factionByCharacter = {
+        "권이헌": "REVERIE", "이로운": "REVERIE", "한유담": "REVERIE", "남도하": "REVERIE", "남도혁": "REVERIE",
+        "차도진": "REGRET", "주형진": "REGRET",
+        "윤시우": "CELESTE", "강태오": "CELESTE", "서이현": "CELESTE",
+        "준태향": "DELIGHT", "SNOW": "DELIGHT"
+      };
+      currentName.textContent = factionByCharacter[character.name] || character.name;
       renderDetails(character, currentIndex);
 
       requestAnimationFrame(updatePosition);
@@ -403,6 +409,7 @@ if (bgmRepeatButton && audio) bgmRepeatButton.addEventListener("click", () => {
   bgmRepeatButton.setAttribute("aria-pressed", String(audio.loop));
   bgmRepeatButton.setAttribute("aria-label", "반복 " + (audio.loop ? "켜짐" : "꺼짐"));
 });
+
 
 
 

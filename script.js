@@ -234,6 +234,7 @@ function loadTrack(index) {
   currentTrack = (index + tracks.length) % tracks.length;
   const trackName = tracks[currentTrack];
   audio.src = "./audio/audio/" + encodeURIComponent(trackName) + ".mp3";
+  audio.load();
 
   if (bgmTitle) {
     bgmTitle.textContent = trackName.replace(/^\d+-/, "");
@@ -332,6 +333,7 @@ const player = document.querySelector(".bgm-player");
 if (!player) return;
 
 const isCollapsed = player.classList.toggle("is-collapsed");
+if (!isCollapsed && audio && audio.paused) playTrack();
 
     bgmOpen.setAttribute("aria-expanded", String(!isCollapsed));
     bgmOpen.setAttribute(
@@ -410,6 +412,7 @@ if (bgmRepeatButton && audio) bgmRepeatButton.addEventListener("click", () => {
   bgmRepeatButton.setAttribute("aria-pressed", String(audio.loop));
   bgmRepeatButton.setAttribute("aria-label", "반복 " + (audio.loop ? "켜짐" : "꺼짐"));
 });
+
 
 
 

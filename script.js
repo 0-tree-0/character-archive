@@ -224,7 +224,10 @@ let autoplayFallbackBound = false;
 
 function updateBgmButton(isPlaying) {
   if (!bgmToggle) return;
-  bgmToggle.textContent = isPlaying ? "Ⅱ" : "▶";
+  const icon = bgmToggle.querySelector(".bgm-play-icon");
+  const label = bgmToggle.querySelector(".bgm-play-label");
+  if (icon) icon.textContent = isPlaying ? "Ⅱ" : "▶";
+  if (label) label.textContent = isPlaying ? "일시정지" : "재생";
   bgmToggle.setAttribute("aria-label", isPlaying ? "일시정지" : "재생");
 }
 
@@ -418,6 +421,7 @@ if (bgmRepeatButton && audio) bgmRepeatButton.addEventListener("click", () => {
   bgmRepeatButton.setAttribute("aria-pressed", String(audio.loop));
   bgmRepeatButton.setAttribute("aria-label", "반복 " + (audio.loop ? "켜짐" : "꺼짐"));
 });
+
 
 
 

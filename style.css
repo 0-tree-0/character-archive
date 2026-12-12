@@ -1054,3 +1054,10 @@ body { background:#07111D; color:#EDF2F7; }
 .bgm-player:not(.is-collapsed) .bgm-info #bgm-title { font:500 30px "Cormorant Garamond",serif; }
 
 
+/* The hero artwork already contains the title and story lettering. */
+.scroll-hero .hero-kicker,
+.scroll-hero .hero-quote { display:none !important; }
+.scroll-hero h1 { position:absolute !important; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+.scroll-hero-copy { position:absolute; inset:auto 0 calc(30px + env(safe-area-inset-bottom)); padding:0 20px; }
+.scroll-hero .hero-down { background:rgba(8,19,33,.48); backdrop-filter:blur(6px); }
+

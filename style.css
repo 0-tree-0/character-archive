@@ -1099,3 +1099,7 @@ body { background:#07111D; color:#EDF2F7; }
 .site-header { z-index:40 !important; }
 .site-header nav .bgm-open { z-index:80 !important; pointer-events:auto !important; }
 
+/* Fixed BGM elements live at body root so the main content cannot cover clicks. */
+body > .bgm-open { position:fixed !important; z-index:10002 !important; display:grid !important; pointer-events:auto !important; }
+body > .bgm-player:not(.is-collapsed) { z-index:10001 !important; }
+

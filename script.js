@@ -251,6 +251,8 @@ async function playTrack() {
     return true;
   } catch (error) {
     updateBgmButton(false);
+    if (bgmTitle) bgmTitle.textContent = error && error.name === "NotAllowedError" ? "재생 버튼을 눌러주세요" : "음원을 불러오지 못했습니다";
+    console.error("BGM playback failed:", error);
     return false;
   }
 }
@@ -283,6 +285,10 @@ if (audio) {
   audio.volume = bgmVolume ? Number(bgmVolume.value) : 0.4;
   audio.preload = "auto";
   loadTrack(0);
+
+  audio.addEventListener("error", () => {
+    if (bgmTitle) bgmTitle.textContent = "음원을 불러오지 못했습니다";
+  });
 
   audio.addEventListener("ended", () => {
     if (playlistShuffle && tracks.length > 1) {
@@ -412,6 +418,7 @@ if (bgmRepeatButton && audio) bgmRepeatButton.addEventListener("click", () => {
   bgmRepeatButton.setAttribute("aria-pressed", String(audio.loop));
   bgmRepeatButton.setAttribute("aria-label", "반복 " + (audio.loop ? "켜짐" : "꺼짐"));
 });
+
 
 
 

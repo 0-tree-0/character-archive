@@ -1061,3 +1061,7 @@ body { background:#07111D; color:#EDF2F7; }
 .scroll-hero-copy { position:absolute; inset:auto 0 calc(30px + env(safe-area-inset-bottom)); padding:0 20px; }
 .scroll-hero .hero-down { background:rgba(8,19,33,.48); backdrop-filter:blur(6px); }
 
+@media (max-width: 700px) {
+  .characters .section-heading h2 { font-size: 28px !important; letter-spacing: .09em; }
+}
+
